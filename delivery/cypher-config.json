@@ -1,6 +1,6 @@
 {
-  "min_version_code": 4000042,
-  "min_version_name": "1.2.3",
+  "min_version_code": 4000044,
+  "min_version_name": "1.4.0",
   "snis": [
     "chatgpt.com",
     "www.chatgpt.com",
@@ -32,5 +32,5 @@
     "speedtest.org",
     "yahoo.com"
   ],
-  "updated_at": "2026-12-16T00:50:53Z"
+  "updated_at": "2026-12-16T20:34:33Z"
 }
