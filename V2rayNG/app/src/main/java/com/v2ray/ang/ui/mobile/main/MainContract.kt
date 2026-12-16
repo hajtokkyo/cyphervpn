@@ -1,7 +1,9 @@
 package com.v2ray.ang.ui.mobile.main
 
 import android.graphics.Bitmap
+import com.v2ray.ang.core.CypherConnectMode
 import com.v2ray.ang.core.CypherExitCountry
+import com.v2ray.ang.core.CypherHomeMode
 import com.v2ray.ang.dto.ConnectionTestResult
 import com.v2ray.ang.dto.CypherTrafficStats
 import com.v2ray.ang.dto.GroupMapItem
@@ -99,6 +101,49 @@ data class MainUiState(
     val cypherOwnerNames: List<String> = emptyList(),
     val cypherOwnerSelectedName: String? = null,
     val cypherOwnerLoading: Boolean = false,
+    /**
+     * Cypher two-mode home: the active mode (blue Aether / pink
+     * servers); each listed server's real protocol label by name; and
+     * each server's last measured TCP ping in ms by name (-1 = the
+     * probe failed, absent = not measured yet). Names only — the
+     * address behind a ping is never shown.
+     */
+    val cypherMode: CypherHomeMode = CypherHomeMode.AETHER,
+    val cypherOwnerProtocols: Map<String, String> = emptyMap(),
+    val cypherOwnerPingMs: Map<String, Long> = emptyMap(),
+    /**
+     * Cypher user exit config («کانفیگ خروجی»): whether it is the
+     * chosen exit layer, and the saved config's name/protocol (the URI
+     * is never in UI state). Null name = no config saved yet.
+     */
+    val userExit: Boolean = false,
+    val userExitApplying: Boolean = false,
+    val cypherUserExitName: String? = null,
+    val cypherUserExitProtocol: String? = null,
+    /**
+     * Cypher servers mode: auto-connect on/off (remembered), a ping
+     * measurement in flight, the server auto-connect failed over to
+     * (named clearly, never silent), and a signal the home screen
+     * turns into the retry connect.
+     */
+    val cypherServerAuto: Boolean = false,
+    val cypherPingTesting: Boolean = false,
+    val cypherAutoFailoverTo: String? = null,
+    val cypherAutoRetrySignal: Int = 0,
+    /**
+     * Cypher connection selection: automatic (priority path, then the
+     * other on failure) or manual (the picked path only); the stored
+     * automatic priority; the path the current or last automatic
+     * attempt is on, named in the status line so a fallback is never
+     * silent; and whether both automatic paths failed, which gets its
+     * own clear error and guidance.
+     */
+    val cypherConnectSelection: CypherConnectMode.Selection =
+        CypherConnectMode.Selection.MANUAL,
+    val cypherAutoPriority: CypherConnectMode.Priority =
+        CypherConnectMode.Priority.AETHER_FIRST,
+    val cypherAttemptPath: CypherHomeMode? = null,
+    val cypherAutoBothFailed: Boolean = false,
     /**
      * Cypher: the result of the last manual server refresh (the picker
      * button), shown until the next attempt; null when none ran yet.

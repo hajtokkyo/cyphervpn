@@ -12,14 +12,14 @@
 
 آخرین نسخه همیشه در صفحهٔ
 [**Releases**](https://github.com/hajtokkyo/cyphervpn/releases/latest)
-قرار دارد. نسخهٔ فعلی **۱٫۳٫۰** است:
+قرار دارد. نسخهٔ فعلی **۱٫۴٫۰** است:
 
 | فایل | مناسب برای |
 | --- | --- |
-| [Cypher-1.3.0-arm64-v8a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-arm64-v8a.apk) | بیشتر گوشی‌های امروزی (پیشنهاد ما) |
-| [Cypher-1.3.0-armeabi-v7a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-armeabi-v7a.apk) | گوشی‌های قدیمی‌تر ۳۲ بیتی |
-| [Cypher-1.3.0-x86_64.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-x86_64.apk) | شبیه‌ساز و کروم‌بوک |
-| [Cypher-1.3.0-universal.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-universal.apk) | همهٔ گوشی‌ها (حجم بیشتر) |
+| [Cypher-1.4.0-arm64-v8a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-arm64-v8a.apk) | بیشتر گوشی‌های امروزی (پیشنهاد ما) |
+| [Cypher-1.4.0-armeabi-v7a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-armeabi-v7a.apk) | گوشی‌های قدیمی‌تر ۳۲ بیتی |
+| [Cypher-1.4.0-x86_64.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-x86_64.apk) | شبیه‌ساز و کروم‌بوک |
+| [Cypher-1.4.0-universal.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-universal.apk) | همهٔ گوشی‌ها (حجم بیشتر) |
 
 - نیازمند **اندروید ۱۰ یا بالاتر**
 - رایگان، بدون نیاز به ساخت حساب
@@ -57,11 +57,11 @@
   خروجی تأیید شده باشد؛ اگر کشور انتخابی وصل نشود، برنامه روشن و واضح
   خطا می‌دهد و «اتصال با خودکار» را پیشنهاد می‌کند — بی‌صدا به کشور
   دیگری نمی‌رود.
-- **دو حالت اتصال** — بالای صفحهٔ اصلی یک سوییچ دوحالته هست: حالت
-  **Aether** (آبی) و حالت **سرورها** (صورتی)، با رنگ‌بندی دو نیمهٔ
-  لوگوی برنامه. با جابه‌جایی بین دو حالت، کل صفحه عوض می‌شود و هر حالت
-  تنظیمات و انتخاب خودش را جداگانه به یاد می‌سپارد؛ وقتی برمی‌گردید،
-  همان تنظیمات قبلی را می‌بینید.
+- **اتصال خودکار یا دستی** — در حالت «خودکار» اول مسیری امتحان می‌شود که
+  خودتان انتخاب می‌کنید (اول **Aether** آبی یا اول **سرورهای ارسالی**
+  صورتی) و اگر نشد، برنامه با اعلام شفاف سراغ مسیر دوم می‌رود. در حالت
+  «دستی» فقط از مسیری وصل می‌شود که خودتان انتخاب می‌کنید. هر مسیر
+  تنظیمات و انتخاب خودش را جداگانه به یاد می‌سپارد.
 - **گزینه‌های Psiphon و Tor** — در هر دو حالت در دسترس‌اند. برای
   شبکه‌های سخت‌تر می‌توانید پیش از اتصال یکی از این دو را فعال کنید تا
   ترافیک بعد از اتصال اصلی از آن هم عبور کند. ممکن است سرعت را کمتر
@@ -94,13 +94,13 @@
 
 ## ظاهر برنامه
 
-صفحهٔ اصلی یک کرهٔ زمین واقعی و سرعت‌سنج دارد: تا وقتی اتصال تأیید
-نشده، کره خنثی است؛ بعد از تأیید واقعی ترافیک، قاره‌ها سبز و کشور
-خروجی آبی می‌شود. سرعت و حجم ترافیکِ نمایش‌داده‌شده آمار واقعی همان
-اتصال است — عدد ساختگی، پینگ نمایشی یا شهر حدسی در برنامه نیست.
-سوییچ دوحالتهٔ Aether (آبی) و سرورها (صورتی) بالای صفحهٔ اصلی است تا با
-یک نگاه معلوم باشد روی کدام حالت هستید و گزینه‌های Psiphon، Tor، کانفیگ
-خروجی و Kill Switch به‌صورت فشرده زیر دکمهٔ اتصال قرار دارند.
+ظاهر برنامه نیتیو اندروید (Material 3) با فونت وزیرمتن است، فقط عمودی
+کار می‌کند و خودش را با اندازه و فونت هر دستگاه سازگار می‌کند. تم روز،
+شب و خودکار با دکمهٔ خورشید و ماه بالای صفحهٔ خانه عوض می‌شود. کرهٔ زمین
+ساده است: تا وقتی اتصال تأیید نشده خنثی می‌ماند و بعد از تأیید واقعی
+ترافیک، قاره‌ها سبز و کشور خروجی آبی می‌شود. سرعت، حجم ترافیک و پینگ
+نمایش‌داده‌شده آمار واقعی همان اتصال است؛ عدد ساختگی یا شهر حدسی در
+برنامه نیست.
 
 ## اگر وصل نشد
 
@@ -127,14 +127,14 @@ open the app, tap connect, and you are on.
 
 The latest version is always on the
 [**Releases**](https://github.com/hajtokkyo/cyphervpn/releases/latest)
-page. Current version: **1.3.0**.
+page. Current version: **1.4.0**.
 
 | File | For |
 | --- | --- |
-| [Cypher-1.3.0-arm64-v8a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-arm64-v8a.apk) | Most modern phones (recommended) |
-| [Cypher-1.3.0-armeabi-v7a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-armeabi-v7a.apk) | Older 32-bit phones |
-| [Cypher-1.3.0-x86_64.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-x86_64.apk) | Emulators and Chromebooks |
-| [Cypher-1.3.0-universal.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-universal.apk) | All phones (larger download) |
+| [Cypher-1.4.0-arm64-v8a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-arm64-v8a.apk) | Most modern phones (recommended) |
+| [Cypher-1.4.0-armeabi-v7a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-armeabi-v7a.apk) | Older 32-bit phones |
+| [Cypher-1.4.0-x86_64.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-x86_64.apk) | Emulators and Chromebooks |
+| [Cypher-1.4.0-universal.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-universal.apk) | All phones (larger download) |
 
 Requires **Android 10 or newer**. Free, no account needed, and installs
 over the previous version — no need to uninstall first. If Android warns
@@ -156,10 +156,10 @@ or file manager and tap the file again.
   only after real traffic has passed and the exit is verified; if your
   chosen country cannot connect, the app says so clearly and offers
   "connect with Auto" instead of silently exiting elsewhere.
-- **Two connection modes**: a switch at the top of the home screen —
-  **Aether** (blue) and **Servers** (pink), matching the two halves of
-  the app logo. Switching changes the whole screen, and each mode
-  remembers its own settings and selection separately.
+- **Automatic or manual connection**: automatic tries your chosen
+  first path (**Aether** blue or **sent servers** pink) and, if it
+  fails, clearly moves to the other path. Manual connects only
+  through the path you pick. Each path remembers its own settings.
 - **Psiphon and Tor options** in both modes, for harsher networks,
   selectable before connecting (they can reduce speed; leave them off
   when not needed).
@@ -181,9 +181,11 @@ or file manager and tap the file again.
   **manual update check** (nothing downloads in the background); and a
   real **connection log** when something fails.
 - **Languages**: Persian, English, Chinese, Russian, Arabic.
-- **Honest UI**: a real Earth globe (continents turn green and the exit
-  country blue only after a verified connection) and a gauge showing
-  real speed and traffic — no fake numbers.
+- **Native design**: Material 3 with the Vazirmatn font, portrait
+  only, day, night and automatic theme from the sun and moon button
+  at the top of home. The globe turns green and the exit country
+  blue only after a verified connection; speed, traffic and ping
+  are real, with no fake numbers.
 
 Speed and stability depend on your network, the exit country, and the
 moment; Cypher does not promise a specific speed or country. If a

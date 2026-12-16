@@ -151,7 +151,7 @@ fun PerAppProxyScreen(
                     onCheckedChange = onPerAppProxyChanged,
                     colors = SwitchDefaults.colors(
                         checkedTrackColor = colors.accent,
-                        checkedThumbColor = colors.onButton,
+                        checkedThumbColor = colors.card,
                         uncheckedTrackColor = colors.cardBorder,
                         uncheckedThumbColor = colors.subtitle,
                     ),

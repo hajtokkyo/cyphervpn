@@ -15,12 +15,15 @@ import com.v2ray.ang.R
 import com.v2ray.ang.BuildConfig
 import com.v2ray.ang.core.AetherIdentityManager
 import com.v2ray.ang.core.CypherAppConfig
+import com.v2ray.ang.core.CypherConnectMode
 import com.v2ray.ang.core.CypherExitCountry
+import com.v2ray.ang.core.CypherHomeMode
 import com.v2ray.ang.core.CypherLog
 import com.v2ray.ang.core.CypherPostHop
 import com.v2ray.ang.core.CypherProvisioner
 import com.v2ray.ang.core.CypherServerRefresh
 import com.v2ray.ang.core.CypherSharedConfigs
+import com.v2ray.ang.core.CypherUserExit
 import com.v2ray.ang.core.LauncherManager
 import com.v2ray.ang.core.PsiphonServerList
 import com.v2ray.ang.enums.EConfigType
@@ -75,6 +78,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.net.InetSocketAddress
+import java.net.Socket
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.regex.PatternSyntaxException
@@ -206,8 +211,24 @@ class MainViewModel(
         // before the first automatic server refresh lands (or while it
         // is backing off offline). The key literal matches
         // cypherOwnerNameKey below, which is not initialized yet here.
-        MmkvManager.decodeSettingsString("CYPHER_OWNER_NAME")?.let { storedName ->
-            _uiState.update { it.copy(cypherOwnerSelectedName = storedName) }
+        val storedOwnerName = MmkvManager.decodeSettingsString("CYPHER_OWNER_NAME")
+        // Two-mode home: the stored mode, or for a pre-two-mode install
+        // the mode its selection already implied. The active selection
+        // is left exactly as stored; nothing is re-selected here.
+        val storedMode = CypherHomeMode.fromStored(MmkvManager.getCypherHomeMode())
+            ?: CypherHomeMode.derived(storedOwnerName)
+        _uiState.update {
+            it.copy(
+                cypherOwnerSelectedName = storedOwnerName,
+                cypherMode = storedMode,
+                cypherServerAuto = MmkvManager.isCypherServerAuto(),
+                cypherConnectSelection = CypherConnectMode.Selection.fromStored(
+                    MmkvManager.getCypherConnectSelection(),
+                ),
+                cypherAutoPriority = CypherConnectMode.Priority.fromStored(
+                    MmkvManager.getCypherAutoPriority(),
+                ),
+            )
         }
     }
 
@@ -237,8 +258,11 @@ class MainViewModel(
                         cypherKillSwitchBlocked = false,
                         cypherConnectFailed = false,
                         cypherFailedExitCountry = null,
+                        cypherAutoBothFailed = false,
                     )
                 }
+                autoTriedNames.clear()
+                autoTriedPaths.clear()
                 refreshCypherSessionInfo()
                 measureCypherPing()
             }
@@ -263,6 +287,14 @@ class MainViewModel(
                         cypherConnectFailed = true,
                         cypherFailedExitCountry = failedExitCountrySnapshot(it),
                     )
+                }
+                // Auto-connect: fall over to the next-best server and
+                // retry, announced, never a silent substitution. When
+                // no server is left (or Aether failed), automatic mode
+                // falls back to the other path; both failing is its
+                // own clear error.
+                if (!autoFailoverAfterFailure()) {
+                    autoPathFallbackAfterFailure()
                 }
             }
 
@@ -1307,6 +1339,15 @@ class MainViewModel(
      */
     private var pendingOwnerAction: CypherServerRefresh.SelectionAction? = null
 
+    /** Servers auto-connect has already tried in this attempt chain. */
+    private val autoTriedNames = mutableSetOf<String>()
+
+    /** Paths automatic mode has already tried in this connect. */
+    private val autoTriedPaths = mutableSetOf<CypherHomeMode>()
+
+    /** The ordered paths the current automatic connect will try. */
+    private var autoPlan: List<CypherHomeMode> = emptyList()
+
     /** Cypher: asks the policy whether [trigger] may refresh now, and refreshes if so. */
     fun maybeRefreshServers(trigger: CypherServerRefresh.Trigger) {
         viewModelScope.launch { refreshServersNow(trigger) }
@@ -1388,6 +1429,10 @@ class MainViewModel(
                     when (action) {
                         CypherServerRefresh.SelectionAction.FALLBACK_TO_WARP_NOW -> {
                             pendingOwnerAction = null
+                            // The selected server is gone from a fresh
+                            // list: forget it in servers mode too, and
+                            // land truthfully in Aether mode.
+                            MmkvManager.setCypherOwnerRememberedName(null)
                             selectWarp()
                         }
                         CypherServerRefresh.SelectionAction.FALLBACK_TO_WARP_ON_DISCONNECT,
@@ -1402,7 +1447,10 @@ class MainViewModel(
                             if (listIsFresh && storedName != null &&
                                 storedName in outcome.names && !uiState.value.isRunning
                             ) {
-                                selectOwnerConfig(storedName)
+                                selectOwnerConfig(
+                                    storedName,
+                                    fromAuto = uiState.value.cypherServerAuto,
+                                )
                             }
                         }
                     }
@@ -1443,6 +1491,7 @@ class MainViewModel(
                     _uiState.update {
                         it.copy(
                             cypherOwnerNames = outcome.names,
+                            cypherOwnerProtocols = ownerProtocolLabels(),
                             cypherOwnerSelectedName = selectedName,
                             selectedGuid = getSelectServer(),
                             cypherOwnerLoading = false,
@@ -1456,6 +1505,25 @@ class MainViewModel(
                         )
                     }
                     refreshCypherProtocolLabel()
+                    // Servers mode with nothing selected (first entry,
+                    // or the remembered server just landed): restore
+                    // the remembered server, else the first listed —
+                    // never silently connect through Aether instead.
+                    if (uiState.value.cypherMode == CypherHomeMode.SERVERS &&
+                        uiState.value.cypherOwnerSelectedName == null &&
+                        outcome.names.isNotEmpty() && !uiState.value.isRunning
+                    ) {
+                        val remembered = MmkvManager.getCypherOwnerRememberedName()
+                        selectOwnerConfig(
+                            if (remembered != null && remembered in outcome.names) {
+                                remembered
+                            } else {
+                                outcome.names.first()
+                            },
+                            fromAuto = uiState.value.cypherServerAuto,
+                        )
+                    }
+                    probeOwnerServerPings()
                 }
                 CypherSharedConfigs.RefreshOutcome.Failed -> {
                     serverRefreshState = serverRefreshState.copy(
@@ -1537,7 +1605,16 @@ class MainViewModel(
      * removed by [selectWarp] or by selecting another config, and it is
      * never displayed, copied, shared or exported.
      */
-    fun selectOwnerConfig(name: String) {
+    fun selectOwnerConfig(name: String, fromAuto: Boolean = false) {
+        if (!fromAuto) {
+            // A hand-picked server is a manual choice; auto-connect
+            // remembers that until the user turns it back on.
+            MmkvManager.setCypherServerAuto(false)
+            autoTriedNames.clear()
+            _uiState.update {
+                it.copy(cypherServerAuto = false, cypherAutoFailoverTo = null)
+            }
+        }
         val entry = CypherSharedConfigs.entries.firstOrNull { it.name == name } ?: return
         pendingOwnerAction = null
         val storedGuid = MmkvManager.decodeSettingsString(cypherOwnerGuidKey)
@@ -1545,6 +1622,8 @@ class MainViewModel(
         if (storedGuid != null) MmkvManager.encodeServerConfig(storedGuid, entry.profile)
         MmkvManager.encodeSettings(cypherOwnerGuidKey, guid)
         MmkvManager.encodeSettings(cypherOwnerNameKey, name)
+        MmkvManager.setCypherOwnerRememberedName(name)
+        MmkvManager.setCypherHomeMode(CypherHomeMode.SERVERS.stored)
         setSelectServer(guid)
         // The stored exit country stays stored for WARP; it does not apply
         // to this config, and no WARP failure escape belongs on its screen.
@@ -1552,6 +1631,7 @@ class MainViewModel(
             it.copy(
                 selectedGuid = guid,
                 cypherOwnerSelectedName = name,
+                cypherMode = CypherHomeMode.SERVERS,
                 cypherFailedExitCountry = null,
             )
         }
@@ -1566,9 +1646,13 @@ class MainViewModel(
      */
     fun selectWarp() {
         pendingOwnerAction = null
+        // The remembered servers-mode selection survives: switching
+        // back to servers restores it (see setCypherMode).
+        MmkvManager.setCypherHomeMode(CypherHomeMode.AETHER.stored)
         selectWarpInternal()
         _uiState.update {
             it.copy(
+                cypherMode = CypherHomeMode.AETHER,
                 cypherOwnerSelectedName = null,
                 selectedGuid = getSelectServer(),
                 cypherFailedExitCountry = null,
@@ -1585,6 +1669,357 @@ class MainViewModel(
         rewriteWarpProfile()
         val warpGuid = warpGuid()
         if (warpGuid != null) setSelectServer(warpGuid)
+    }
+
+    /**
+     * Cypher two-mode home (owner order 2026-12-16): switches between
+     * Aether (blue) and the owner-sent servers (pink). Each mode keeps
+     * its own selection and toggles: Aether restores the stored exit
+     * country + SNI choice, servers restores the remembered server
+     * (or the first listed when none is remembered), and Psiphon/Tor +
+     * kill switch come back as that mode last had them. The chain is
+     * unchanged in both modes. Returns false for a no-op switch, so
+     * the caller restarts the service only on a real change while
+     * connected. Switching while a connect is in flight is refused by
+     * the UI (the switch is disabled then).
+     */
+    fun setCypherMode(mode: CypherHomeMode): Boolean {
+        val state = uiState.value
+        if (mode == state.cypherMode) return false
+        // Remember the outgoing mode's toggles before loading the
+        // incoming mode's, so neither overwrites the other.
+        val outgoingServers = state.cypherMode == CypherHomeMode.SERVERS
+        MmkvManager.setCypherPostHopModeFor(outgoingServers, cypherPostHopMode().name)
+        MmkvManager.setCypherKillSwitchFor(
+            outgoingServers, MmkvManager.isCypherKillSwitchEnabled(),
+        )
+        val incomingServers = mode == CypherHomeMode.SERVERS
+        // A mode never toggled in inherits the current choices.
+        val hop = CypherPostHop.Mode.fromStored(
+            MmkvManager.getCypherPostHopModeFor(incomingServers),
+        ) ?: cypherPostHopMode()
+        MmkvManager.setCypherPostHopMode(hop.name)
+        MmkvManager.setCypherPostHopModeFor(incomingServers, hop.name)
+        val killSwitch = MmkvManager.getCypherKillSwitchFor(incomingServers)
+            ?: MmkvManager.isCypherKillSwitchEnabled()
+        MmkvManager.setCypherKillSwitchEnabled(killSwitch)
+        MmkvManager.setCypherKillSwitchFor(incomingServers, killSwitch)
+        _uiState.update {
+            it.copy(
+                cypherMode = mode,
+                cypherKillSwitch = killSwitch,
+                cypherConnectFailed = false,
+                cypherFailedExitCountry = null,
+                cypherAutoBothFailed = false,
+            )
+        }
+        when (mode) {
+            CypherHomeMode.AETHER -> selectWarp()
+            CypherHomeMode.SERVERS -> {
+                val names = CypherSharedConfigs.entries.map { it.name }
+                val remembered = MmkvManager.getCypherOwnerRememberedName()
+                when {
+                    remembered != null && remembered in names ->
+                        selectOwnerConfig(remembered, fromAuto = state.cypherServerAuto)
+                    names.isNotEmpty() ->
+                        selectOwnerConfig(names.first(), fromAuto = state.cypherServerAuto)
+                    else -> {
+                        // No list yet: stay in servers mode with no
+                        // selection (connect stays blocked with a
+                        // clear line) and fetch the list; the refresh
+                        // auto-selects when it lands.
+                        MmkvManager.setCypherHomeMode(mode.stored)
+                        refreshOwnerConfigs()
+                    }
+                }
+                probeOwnerServerPings()
+            }
+        }
+        refreshCypherPostPsiphon()
+        refreshCypherTor()
+        refreshCypherProtocolLabel()
+        return true
+    }
+
+    /** Each listed server's real protocol label, by name (name-only surface). */
+    private fun ownerProtocolLabels(): Map<String, String> =
+        CypherSharedConfigs.entries.associate { entry ->
+            entry.name to CypherPostHop.protocolLabel(entry.profile, CypherPostHop.Mode.NONE)
+        }
+
+    private var ownerPingJob: Job? = null
+
+    /**
+     * Cypher: real TCP-connect ping for each listed server, shown by
+     * name in servers mode. The address is used only to open the
+     * socket and is never shown or logged. Skipped while the tunnel
+     * runs (the probe would ride the tunnel and lie); a failed probe
+     * records -1 and shows as a failure mark, never an invented time.
+     */
+    fun probeOwnerServerPings() {
+        if (uiState.value.isRunning) return
+        if (ownerPingJob?.isActive == true) return
+        val entries = CypherSharedConfigs.entries
+        if (entries.isEmpty()) return
+        _uiState.update { it.copy(cypherPingTesting = true) }
+        ownerPingJob = viewModelScope.launch(ioDispatcher) {
+            try {
+                val results = coroutineScope {
+                    entries.map { entry ->
+                        async {
+                            entry.name to tcpPingMs(
+                                entry.profile.server, entry.profile.serverPort,
+                            )
+                        }
+                    }.map { it.await() }.toMap()
+                }
+                _uiState.update { it.copy(cypherOwnerPingMs = results) }
+                // Auto-connect follows the fresh measurements.
+                if (uiState.value.cypherServerAuto &&
+                    uiState.value.cypherMode == CypherHomeMode.SERVERS &&
+                    !uiState.value.isRunning
+                ) {
+                    applyAutoBestServer()
+                }
+            } finally {
+                _uiState.update { it.copy(cypherPingTesting = false) }
+            }
+        }
+    }
+
+    /**
+     * Cypher «اتصال خودکار»: turns auto-connect on/off in servers mode
+     * (remembered). On: measures pings and selects the reachable
+     * server with the lowest real ping. Off: the current selection
+     * stays as a manual choice.
+     */
+    fun setServerAuto(auto: Boolean) {
+        MmkvManager.setCypherServerAuto(auto)
+        autoTriedNames.clear()
+        _uiState.update {
+            it.copy(cypherServerAuto = auto, cypherAutoFailoverTo = null)
+        }
+        if (auto) {
+            if (uiState.value.cypherOwnerPingMs.isEmpty()) {
+                probeOwnerServerPings()
+            } else {
+                applyAutoBestServer()
+                probeOwnerServerPings()
+            }
+        }
+    }
+
+    /**
+     * Cypher connection selection (owner order 2026-12-16): automatic
+     * tries the priority path first and falls back to the other on
+     * failure; manual connects only through the picked path. Stored,
+     * so the choice survives restarts. Entering automatic while
+     * disconnected shows the priority path's own controls (exit
+     * country and SNI, or the sent servers) and its remembered
+     * toggles, which is the path the next connect starts from.
+     */
+    fun setConnectSelection(selection: CypherConnectMode.Selection) {
+        MmkvManager.setCypherConnectSelection(selection.stored)
+        _uiState.update {
+            it.copy(
+                cypherConnectSelection = selection,
+                cypherAutoBothFailed = false,
+                cypherAttemptPath = null,
+            )
+        }
+        if (selection == CypherConnectMode.Selection.AUTO &&
+            !uiState.value.isRunning &&
+            uiState.value.status !is MainStatus.Connecting
+        ) {
+            ensureConnectPath(uiState.value.cypherAutoPriority.first)
+        }
+    }
+
+    /** Which path automatic mode tries first; stored, shown at once when disconnected. */
+    fun setAutoPriority(priority: CypherConnectMode.Priority) {
+        MmkvManager.setCypherAutoPriority(priority.stored)
+        _uiState.update { it.copy(cypherAutoPriority = priority) }
+        if (uiState.value.cypherConnectSelection == CypherConnectMode.Selection.AUTO &&
+            !uiState.value.isRunning &&
+            uiState.value.status !is MainStatus.Connecting
+        ) {
+            ensureConnectPath(priority.first)
+        }
+    }
+
+    /**
+     * Prepares one fresh connect tap: manual names the picked path;
+     * automatic builds the plan, switches to the priority path with
+     * that path's remembered toggles, and on the servers path turns
+     * best-server selection on. The status line names the path from
+     * [MainUiState.cypherAttemptPath], so nothing here is silent.
+     */
+    fun prepareConnect() {
+        val state = uiState.value
+        if (state.isRunning || state.status is MainStatus.Connecting) return
+        autoTriedPaths.clear()
+        autoTriedNames.clear()
+        when (state.cypherConnectSelection) {
+            CypherConnectMode.Selection.MANUAL -> {
+                autoPlan = listOf(state.cypherMode)
+                _uiState.update {
+                    it.copy(
+                        cypherAttemptPath = state.cypherMode,
+                        cypherAutoBothFailed = false,
+                    )
+                }
+            }
+            CypherConnectMode.Selection.AUTO -> {
+                val plan = CypherConnectMode.plan(
+                    selection = CypherConnectMode.Selection.AUTO,
+                    priority = state.cypherAutoPriority,
+                    manualPath = state.cypherMode,
+                    serversAvailable = CypherSharedConfigs.entries.isNotEmpty() ||
+                        state.cypherOwnerNames.isNotEmpty(),
+                )
+                autoPlan = plan
+                val first = plan.first()
+                autoTriedPaths += first
+                ensureConnectPath(first)
+                if (first == CypherHomeMode.SERVERS) setServerAuto(true)
+                _uiState.update {
+                    it.copy(
+                        cypherAttemptPath = first,
+                        cypherAutoBothFailed = false,
+                        cypherConnectFailed = false,
+                    )
+                }
+            }
+        }
+    }
+
+    /** Makes [path] the active path with its remembered selection and toggles. */
+    private fun ensureConnectPath(path: CypherHomeMode) {
+        val state = uiState.value
+        when {
+            state.cypherMode != path -> setCypherMode(path)
+            path == CypherHomeMode.AETHER && state.cypherOwnerSelectedName != null ->
+                selectWarp()
+            path == CypherHomeMode.SERVERS && state.cypherOwnerSelectedName == null ->
+                refreshOwnerConfigs()
+        }
+    }
+
+    /**
+     * Automatic mode after a path failed for good (the servers path
+     * reaches here only when no untried server is left): switch to
+     * the other path, say so, and signal the retry. When both paths
+     * failed, the home screen shows the both-failed error instead of
+     * the single-path guidance.
+     */
+    private fun autoPathFallbackAfterFailure() {
+        val state = uiState.value
+        if (state.cypherConnectSelection != CypherConnectMode.Selection.AUTO) return
+        val failed = state.cypherAttemptPath ?: state.cypherMode
+        autoTriedPaths += failed
+        val plan = autoPlan.ifEmpty {
+            CypherConnectMode.plan(
+                selection = CypherConnectMode.Selection.AUTO,
+                priority = state.cypherAutoPriority,
+                manualPath = state.cypherMode,
+                serversAvailable = CypherSharedConfigs.entries.isNotEmpty(),
+            )
+        }
+        val next = CypherConnectMode.nextAfterFailure(plan, failed, autoTriedPaths)
+        if (next == null) {
+            if (plan.size > 1) {
+                _uiState.update { it.copy(cypherAutoBothFailed = true) }
+            }
+            return
+        }
+        autoTriedPaths += next
+        ensureConnectPath(next)
+        if (next == CypherHomeMode.SERVERS) setServerAuto(true)
+        toast(
+            app.getString(
+                if (next == CypherHomeMode.SERVERS) {
+                    R.string.cypher_auto_fallback_servers
+                } else {
+                    R.string.cypher_auto_fallback_aether
+                },
+            ),
+        )
+        _uiState.update {
+            it.copy(
+                cypherAttemptPath = next,
+                cypherConnectFailed = false,
+                cypherAutoRetrySignal = it.cypherAutoRetrySignal + 1,
+            )
+        }
+    }
+
+    /** Selects the reachable server with the lowest measured ping, when auto is on. */
+    fun applyAutoBestServer() {
+        if (!uiState.value.cypherServerAuto) return
+        // Never swap the selection under a connect already starting.
+        if (uiState.value.status is MainStatus.Connecting) return
+        val best = bestPingServer(exclude = autoTriedNames) ?: return
+        if (best != uiState.value.cypherOwnerSelectedName) {
+            selectOwnerConfig(best, fromAuto = true)
+        }
+    }
+
+    /** The lowest-ping reachable server name, skipping [exclude]; null when none answered. */
+    private fun bestPingServer(exclude: Set<String>): String? =
+        uiState.value.cypherOwnerPingMs.entries
+            .filter { it.value >= 0 && it.key !in exclude }
+            .minByOrNull { it.value }
+            ?.key
+
+    /**
+     * Cypher auto-connect failover: the chosen server failed during
+     * connect, so move to the next-best reachable server, say so
+     * clearly (toast + home line naming it), and signal the retry.
+     * True when a next server was chosen; false when none is left, so
+     * the normal failure guidance stands. Never silent.
+     */
+    private fun autoFailoverAfterFailure(): Boolean {
+        val state = uiState.value
+        if (!state.cypherServerAuto || state.cypherMode != CypherHomeMode.SERVERS) {
+            return false
+        }
+        state.cypherOwnerSelectedName?.let { autoTriedNames += it }
+        // Automatic mode gives the servers path every listed server
+        // before giving up on it, even with no ping measured yet.
+        val next = bestPingServer(exclude = autoTriedNames)
+            ?: if (state.cypherConnectSelection == CypherConnectMode.Selection.AUTO) {
+                CypherConnectMode.nextUntriedServer(
+                    state.cypherOwnerNames, autoTriedNames,
+                )
+            } else {
+                null
+            }
+            ?: return false
+        selectOwnerConfig(next, fromAuto = true)
+        toast(app.getString(R.string.cypher_auto_failover, next))
+        _uiState.update {
+            it.copy(
+                cypherAutoFailoverTo = next,
+                cypherAutoRetrySignal = it.cypherAutoRetrySignal + 1,
+                cypherConnectFailed = false,
+            )
+        }
+        return true
+    }
+
+    /** One TCP connect timing in ms, or -1 when it cannot connect. */
+    private fun tcpPingMs(host: String?, port: String?): Long {
+        val targetPort = port?.trim()?.toIntOrNull() ?: return -1L
+        if (host.isNullOrBlank() || targetPort !in 1..65535) return -1L
+        val started = SystemClock.elapsedRealtime()
+        return try {
+            Socket().use { socket ->
+                socket.connect(InetSocketAddress(host.trim(), targetPort), 2500)
+            }
+            SystemClock.elapsedRealtime() - started
+        } catch (_: Exception) {
+            -1L
+        }
     }
 
     /** The built-in WARP profile's guid, or null before provisioning. */
@@ -1674,6 +2109,7 @@ class MainViewModel(
             return false
         }
         pendingOwnerAction = null
+        MmkvManager.setCypherHomeMode(CypherHomeMode.AETHER.stored)
         MmkvManager.setCypherExitCountrySelection(selection.stored)
         rewriteWarpProfile(selection, cypherPostHopMode())
         selectWarpInternal()
@@ -1688,6 +2124,7 @@ class MainViewModel(
         _uiState.update {
             it.copy(
                 cypherExitCountry = selection,
+                cypherMode = CypherHomeMode.AETHER,
                 cypherOwnerSelectedName = null,
                 selectedGuid = getSelectServer(),
                 cypherFailedExitCountry = null,
@@ -1715,6 +2152,8 @@ class MainViewModel(
             selected?.configType == EConfigType.AETHER ||
             cypherPostHopMode() != CypherPostHop.Mode.NONE
         ) {
+            // Includes the user exit config: its real exit country is
+            // verified and shown exactly like Psiphon/Tor.
             info.exitCountry
         } else {
             null
@@ -1727,6 +2166,7 @@ class MainViewModel(
                 cypherExitCountryApplying = false,
                 postPsiphonApplying = false,
                 torApplying = false,
+                userExitApplying = false,
             )
         }
     }
@@ -1751,6 +2191,7 @@ class MainViewModel(
     private fun refreshCypherPostPsiphon() {
         val psiphon = cypherPostHopMode() == CypherPostHop.Mode.PSIPHON
         _uiState.update { it.copy(postPsiphon = psiphon) }
+        refreshCypherUserExit()
         refreshCypherProtocolLabel()
     }
 
@@ -1780,6 +2221,10 @@ class MainViewModel(
      */
     private fun storeCypherPostHopMode(mode: CypherPostHop.Mode) {
         MmkvManager.setCypherPostHopMode(mode.name)
+        // Each home mode remembers its own hop choice.
+        MmkvManager.setCypherPostHopModeFor(
+            uiState.value.cypherMode == CypherHomeMode.SERVERS, mode.name,
+        )
         // Written together with the stored exit country, so flipping the
         // hop never erases the chosen country beneath it.
         rewriteWarpProfile(mode = mode)
@@ -1803,6 +2248,9 @@ class MainViewModel(
      */
     fun setKillSwitch(enabled: Boolean) {
         MmkvManager.setCypherKillSwitchEnabled(enabled)
+        MmkvManager.setCypherKillSwitchFor(
+            uiState.value.cypherMode == CypherHomeMode.SERVERS, enabled,
+        )
         _uiState.update { it.copy(cypherKillSwitch = enabled) }
         CypherLog.append(
             app,
@@ -1856,6 +2304,7 @@ class MainViewModel(
                 // holds the interface up.
                 postPsiphonApplying = it.isRunning && it.status == MainStatus.Connected,
                 tor = if (enabled) false else it.tor,
+                userExit = if (enabled) false else it.userExit,
                 cypherConnectFailed = if (enabled) it.cypherConnectFailed else false,
                 cypherFailedExitCountry = if (enabled) it.cypherFailedExitCountry else null,
             )
@@ -1895,12 +2344,84 @@ class MainViewModel(
                 tor = enabled,
                 torApplying = it.isRunning && it.status == MainStatus.Connected,
                 postPsiphon = if (enabled) false else it.postPsiphon,
+                userExit = if (enabled) false else it.userExit,
                 cypherConnectFailed = if (enabled) it.cypherConnectFailed else false,
                 cypherFailedExitCountry = if (enabled) it.cypherFailedExitCountry else null,
             )
         }
         refreshCypherProtocolLabel()
         return true
+    }
+
+    /** Cypher: reads the user-exit choice + saved name/protocol into home state. */
+    private fun refreshCypherUserExit() {
+        _uiState.update {
+            it.copy(
+                userExit = cypherPostHopMode() == CypherPostHop.Mode.USER_EXIT,
+                cypherUserExitName = MmkvManager.getCypherUserExitName(),
+                cypherUserExitProtocol = MmkvManager.getCypherUserExitProtocol(),
+            )
+        }
+    }
+
+    /**
+     * Cypher user exit config («کانفیگ خروجی»): turns the saved user
+     * config on/off as the final exit layer, in both home modes.
+     * Mutually exclusive with Psiphon/Tor (one exit layer at a time).
+     * Returns false when enabling with no config saved — the UI opens
+     * the paste dialog instead. Flipped while connected, the caller
+     * restarts into the change.
+     */
+    fun setUserExit(enabled: Boolean): Boolean {
+        if (enabled && MmkvManager.getCypherUserExitUri() == null) return false
+        val mode = when {
+            enabled -> CypherPostHop.Mode.USER_EXIT
+            cypherPostHopMode() == CypherPostHop.Mode.USER_EXIT -> CypherPostHop.Mode.NONE
+            else -> cypherPostHopMode()
+        }
+        storeCypherPostHopMode(mode)
+        _uiState.update {
+            it.copy(
+                userExit = enabled,
+                userExitApplying = it.isRunning && it.status == MainStatus.Connected,
+                postPsiphon = if (enabled) false else it.postPsiphon,
+                tor = if (enabled) false else it.tor,
+                cypherConnectFailed = if (enabled) it.cypherConnectFailed else false,
+                cypherFailedExitCountry = if (enabled) it.cypherFailedExitCountry else null,
+            )
+        }
+        refreshCypherProtocolLabel()
+        return true
+    }
+
+    /**
+     * Cypher: validates and saves a pasted user exit config on this
+     * device only, then chooses it as the exit layer. False when the
+     * paste is not a valid single config — nothing is stored and the
+     * previous choice stands. The URI is never logged or shown back.
+     */
+    fun saveUserExitConfig(uri: String): Boolean {
+        val parsed = CypherUserExit.parse(uri) ?: return false
+        MmkvManager.setCypherUserExit(uri.trim(), parsed.name, parsed.protocol)
+        refreshCypherUserExit()
+        return setUserExit(true)
+    }
+
+    /** Cypher: removes the saved user exit config; the exit layer turns off with it. */
+    fun removeUserExitConfig(): Boolean {
+        val wasOn = cypherPostHopMode() == CypherPostHop.Mode.USER_EXIT
+        MmkvManager.clearCypherUserExit()
+        if (wasOn) storeCypherPostHopMode(CypherPostHop.Mode.NONE)
+        _uiState.update {
+            it.copy(
+                userExit = false,
+                userExitApplying = wasOn && it.isRunning && it.status == MainStatus.Connected,
+                cypherUserExitName = null,
+                cypherUserExitProtocol = null,
+            )
+        }
+        refreshCypherProtocolLabel()
+        return wasOn
     }
 
     override fun onCleared() {

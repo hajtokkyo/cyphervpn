@@ -334,9 +334,11 @@
     <string name="title_privacy_policy">Privacy policy</string>
     <string name="title_qr_code">QR code</string>
     <string name="title_about">About</string>
+    <string name="title_telegram_channel">Telegram channel</string>
+    <string name="summary_telegram_channel">@cyphervpnss</string>
+    <string name="title_github_repo">GitHub repository</string>
+    <string name="summary_github_repo">github.com/hajtokkyo/cyphervpn</string>
     <string name="title_source_code">Source code</string>
-    <string name="title_oss_license">Open-source licenses</string>
-    <string name="title_translators">Translators</string>
     <string name="title_tg_channel">Telegram channel</string>
     <string name="title_donate">Donate</string>
 
@@ -443,7 +445,7 @@
     <string name="routing_settings_locked">Locked; keep this rule when importing presets</string>
     <string name="routing_settings_domain" translatable="false">domain</string>
     <string name="routing_settings_ip" translatable="false">ip</string>
-    <string name="routing_settings_process">process (Package Name — only supported when using Xray TUN, routeOnly enabled, and Android 10+)</string>
+    <string name="routing_settings_process">process (Package Name, only supported when using Xray TUN, routeOnly enabled, and Android 10+)</string>
     <string name="routing_settings_process_select">Select package name</string>
     <string name="routing_settings_port" translatable="false">port</string>
     <string name="routing_settings_protocol" translatable="false">protocol</string>
@@ -770,9 +772,6 @@
     <string name="aether_custom_no_outbound">No SOCKS outbound of the configuration dials %1$s:%2$d, where the Aether command listens</string>
     <string name="aether_custom_exit_node_selected">A balancer or an observatory of this configuration picks the outbounds whose tags start with %1$s, which would include exit-node, the outbound the Aether core dials out by; change that selector</string>
     <string name="aether_custom_invalid_command">aetherCommand has to be the command line of the Aether core, as text, with the address it listens on after --bind: %1$s</string>
-    <string name="title_bundled_cores">Bundled cores &amp; licenses</string>
-    <string name="summary_bundled_cores">This app bundles open-source cores under these licenses.</string>
-    <string name="desc_bundled_core_license">Bundled open-source core</string>
     <string-array name="aether_scan_entries">
         <item>Turbo</item>
         <item>Balanced</item>
@@ -844,14 +843,14 @@
     <!-- Cypher home screen -->
     <string name="cypher_connected">Connected</string>
     <string name="cypher_retry">Try again</string>
-    <string name="cypher_exit_ip_failed">Could not verify the connection — no traffic came through the tunnel.</string>
-    <string name="cypher_home_subtitle">Free VPN — one tap to connect</string>
+    <string name="cypher_exit_ip_failed">Could not verify the connection, no traffic came through the tunnel.</string>
+    <string name="cypher_home_subtitle">Free VPN, one tap to connect</string>
     <string name="cypher_connect">Connect</string>
     <string name="cypher_disconnect">Disconnect</string>
     <string name="cypher_connecting">Connecting…</string>
     <string name="cypher_preparing">Preparing…</string>
     <string name="cypher_fetching_keys">Getting WARP keys…</string>
-    <string name="cypher_prepare_failed">Preparation failed — try again</string>
+    <string name="cypher_prepare_failed">Preparation failed, try again</string>
     <string name="cypher_label_exit_ip">Exit IP</string>
     <string name="cypher_label_sni">SNI</string>
     <string name="cypher_label_protocol">Protocol</string>
@@ -881,7 +880,7 @@
     <string name="cypher_log_tor">Tor: %1$s</string>
     <string name="cypher_kill_switch">Kill switch</string>
     <string name="cypher_kill_switch_hint">When on, a dropped tunnel blocks the internet instead of letting traffic go direct</string>
-    <string name="cypher_kill_switch_blocked">Kill switch active — internet blocked</string>
+    <string name="cypher_kill_switch_blocked">Kill switch active, internet blocked</string>
     <string name="cypher_kill_switch_blocked_hint">The tunnel dropped. Tap the button to reconnect, or turn the kill switch off to restore the internet</string>
     <string name="cypher_log_kill_switch">Kill switch: %1$s</string>
     <string name="cypher_log_kill_switch_blocked">Kill switch: tunnel dropped, traffic stays blocked</string>
@@ -894,13 +893,13 @@
     <string name="cypher_logs">Logs</string>
     <string name="cypher_logs_empty">No log entries yet. Connect once and the steps of the connection will be recorded here.</string>
     <string name="cypher_logs_cleared">Logs cleared</string>
-    <string name="cypher_log_app_entry">App entry — setup started</string>
+    <string name="cypher_log_app_entry">App entry, setup started</string>
     <string name="cypher_log_keys_present">WARP keys already registered</string>
     <string name="cypher_log_keys_fetching">Fetching WARP keys…</string>
     <string name="cypher_log_keys_done">WARP keys fetched</string>
     <string name="cypher_log_keys_failed">WARP key fetch failed</string>
     <string name="cypher_log_warp_line">WARP: %1$s</string>
-    <string name="cypher_log_profile_built">Profile built — SNI candidates for this entry start with %1$s</string>
+    <string name="cypher_log_profile_built">Profile built, SNI candidates for this entry start with %1$s</string>
     <string name="cypher_log_ready">Setup complete</string>
     <string name="cypher_log_prepare_failed">Setup failed: %1$s</string>
     <string name="cypher_log_connect_tap">Connect tapped</string>
@@ -908,13 +907,13 @@
     <string name="cypher_log_psiphon">Post-Psiphon: %1$s</string>
     <string name="cypher_log_on">on</string>
     <string name="cypher_log_off">off</string>
-    <string name="cypher_log_connect_start">Connection start — %1$s, SNI candidates start with %2$s, Psiphon: %3$s</string>
-    <string name="cypher_log_tunnel_listening">Tunnel is up — verifying real traffic…</string>
-    <string name="cypher_log_exit_ip_endpoint">Exit-IP check — %1$s: %2$s</string>
-    <string name="cypher_log_exit_ip_ok">Exit IP: %1$s — connection verified</string>
-    <string name="cypher_log_exit_ip_failed">Exit-IP check failed — service stopped</string>
+    <string name="cypher_log_connect_start">Connection start, %1$s, SNI candidates start with %2$s, Psiphon: %3$s</string>
+    <string name="cypher_log_tunnel_listening">Tunnel is up, verifying real traffic…</string>
+    <string name="cypher_log_exit_ip_endpoint">Exit-IP check, %1$s: %2$s</string>
+    <string name="cypher_log_exit_ip_ok">Exit IP: %1$s, connection verified</string>
+    <string name="cypher_log_exit_ip_failed">Exit-IP check failed, service stopped</string>
     <string name="cypher_log_aether_line">Core: %1$s</string>
-    <string name="cypher_log_connect_retry">Attempt %1$d of %2$d — traffic check failed, re-scanning with %3$s, SNI candidates start with %4$s</string>
+    <string name="cypher_log_connect_retry">Attempt %1$d of %2$d, traffic check failed, re-scanning with %3$s, SNI candidates start with %4$s</string>
     <string name="cypher_connecting_attempt">Connecting… attempt %1$d of %2$d</string>
     <string name="cypher_log_core_exited">Connection core exited: %1$s</string>
     <string name="cypher_log_warmup_abandoned">Tunnel warm-up abandoned</string>
@@ -927,12 +926,12 @@
     <string name="cypher_update_retry">Check again</string>
     <string name="cypher_owner_configs">Servers</string>
     <string name="cypher_owner_configs_loading">Loading servers…</string>
-    <string name="cypher_owner_configs_empty">No extra servers yet — Cypher WARP is your server.</string>
+    <string name="cypher_owner_configs_empty">No extra servers yet, Cypher WARP is your server.</string>
     <string name="cypher_warp_name">Cypher WARP</string>
     <string name="cypher_settings_connection">Connection</string>
     <string name="cypher_settings_appearance">Appearance</string>
     <string name="cypher_settings_about">About</string>
-    <string name="cypher_settings_managed_note">Servers, protocol and routing are managed by Cypher — there is nothing to configure here.</string>
+    <string name="cypher_settings_managed_note">Servers, protocol and routing are managed by Cypher, there is nothing to configure here.</string>
     <string name="cypher_log_shared_configs_empty">No owner configs published</string>
     <string name="cypher_log_shared_configs_count">Owner configs loaded: %1$s</string>
     <string name="cypher_log_shared_configs_failed">Owner configs failed to load: %1$s</string>
@@ -941,8 +940,8 @@
     <string name="cypher_refresh_servers">Refresh servers</string>
     <string name="cypher_refresh_updated">Servers updated</string>
     <string name="cypher_refresh_current">Servers are already up to date</string>
-    <string name="cypher_refresh_failed">Refresh failed — showing the previous list</string>
-    <string name="cypher_per_app_summary_off">Off — every app uses the VPN</string>
+    <string name="cypher_refresh_failed">Refresh failed, showing the previous list</string>
+    <string name="cypher_per_app_summary_off">Off, every app uses the VPN</string>
     <string name="cypher_per_app_summary_allow">%1$d apps use the VPN, the rest connect directly</string>
     <string name="cypher_per_app_summary_bypass">%1$d apps bypass the VPN, the rest use it</string>
     <string name="cypher_per_app_hint">Choose which apps go through the VPN</string>
@@ -953,7 +952,7 @@
     <string name="cypher_per_app_loading">Loading apps…</string>
     <string name="cypher_sni_choice">SNI selection</string>
     <string name="cypher_sni_auto">Auto</string>
-    <string name="cypher_sni_auto_summary">Auto — %1$s</string>
+    <string name="cypher_sni_auto_summary">Auto, %1$s</string>
     <string name="cypher_sni_hint">First SNI name for the next connect; the core may promote a remembered working name</string>
     <string name="cypher_sni_ping_label">Ping to SNI host</string>
     <string name="cypher_sni_ping_failed">Failed</string>
@@ -977,4 +976,50 @@
     <string name="cypher_connect_failed_guidance">Connection failed. Change the SNI or the exit country and try again.</string>
     <string name="cypher_change_sni">Change SNI</string>
     <string name="cypher_change_exit_country">Change exit country</string>
+    <string name="cypher_mode_aether">Aether</string>
+    <string name="cypher_mode_hint_aether">Built-in WARP · exit country and SNI</string>
+    <string name="cypher_mode_hint_servers">Owner-sent servers · pick one below</string>
+    <string name="cypher_select_server_first">Pick a server first</string>
+    <string name="cypher_connect_failed_guidance_servers">Connection failed. Pick another server or refresh the list and try again.</string>
+    <string name="cypher_change_server">Change server</string>
+    <string name="cypher_settings_mode">Active mode</string>
+    <string name="cypher_selected_server">Selected server</string>
+    <string name="cypher_no_server_selected">No server selected yet</string>
+    <string name="cypher_user_exit">Exit config</string>
+    <string name="cypher_user_exit_hint">Your own config as the final exit, after Aether or the server. Stored only on this device.</string>
+    <string name="cypher_user_exit_none">No config saved, tap to paste yours</string>
+    <string name="cypher_user_exit_paste_title">Paste your exit config</string>
+    <string name="cypher_user_exit_paste_hint">One v2ray config link (vless, vmess, trojan, shadowsocks, socks, hysteria2, wireguard). It stays on this device and is never sent to us.</string>
+    <string name="cypher_user_exit_save">Save and turn on</string>
+    <string name="cypher_user_exit_replace">Replace</string>
+    <string name="cypher_user_exit_remove">Remove</string>
+    <string name="cypher_user_exit_invalid">That is not a valid config. Check the link and try again.</string>
+    <string name="cypher_user_exit_warning">Your exit country becomes wherever your config exits. The real exit is verified and shown after connecting. Psiphon and Tor turn off, only one exit layer runs at a time.</string>
+    <string name="cypher_connect_failed_guidance_exit">Connection failed. Your exit config may be down, replace it or turn it off and try again.</string>
+    <string name="cypher_server_auto">Auto-connect</string>
+    <string name="cypher_server_auto_hint">Picks the reachable server with the lowest real ping; on failure it moves to the next best and says so.</string>
+    <string name="cypher_ping_test">Ping test</string>
+    <string name="cypher_ping_testing">Measuring ping…</string>
+    <string name="cypher_ping_no_response">No response</string>
+    <string name="cypher_auto_failover">That server failed, trying %1$s next</string>
+    <string name="cypher_auto_best">Best server: %1$s</string>
+    <string name="cypher_connect_auto">Automatic</string>
+    <string name="cypher_connect_manual">Manual</string>
+    <string name="cypher_connect_auto_hint">Tries the first path, then the other one if it fails.</string>
+    <string name="cypher_connect_manual_hint">Connects only through the path you pick.</string>
+    <string name="cypher_auto_priority">Try first</string>
+    <string name="cypher_priority_aether_first">Aether first</string>
+    <string name="cypher_priority_servers_first">Sent servers first</string>
+    <string name="cypher_trying_aether">Trying Aether…</string>
+    <string name="cypher_trying_servers">Trying sent servers…</string>
+    <string name="cypher_connected_via_aether">Connected via Aether</string>
+    <string name="cypher_connected_via_servers">Connected via sent servers</string>
+    <string name="cypher_auto_fallback_aether">Sent servers failed. Trying Aether…</string>
+    <string name="cypher_auto_fallback_servers">Aether failed. Trying sent servers…</string>
+    <string name="cypher_auto_both_failed">Both paths failed</string>
+    <string name="cypher_auto_both_failed_guidance">Aether and the sent servers both failed. Check your internet, change the SNI or exit country, refresh the server list, then try again.</string>
+    <string name="cypher_theme_auto">Auto</string>
+    <string name="cypher_theme_day">Day</string>
+    <string name="cypher_theme_night">Night</string>
+    <string name="cypher_theme_cycle">Theme: %1$s. Tap to change.</string>
 </resources>

@@ -63,6 +63,7 @@
 
         <activity
             android:name=".ui.mobile.main.MainActivity"
+            android:screenOrientation="portrait"
             android:exported="true"
             android:launchMode="singleTask">
             <intent-filter>
@@ -88,62 +89,77 @@
         </activity>
         <activity
             android:name=".ui.mobile.server.ServerVmessActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerVlessActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerShadowsocksActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerSocksActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerHttpActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerTrojanActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerWireguardActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerAetherActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerAetherKeysActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerHysteria2Activity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerMasqueActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerCustomConfigActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerGroupActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.server.ServerProxyChainActivity"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
             android:name=".ui.mobile.SettingsActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
 
         <activity
@@ -152,25 +168,32 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.mobile.PerAppProxyActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.AppPickerActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.LogcatActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.CypherLogActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.RoutingSettingActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.RoutingEditActivity"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="stateUnchanged|adjustResize"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.SubSettingActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".ui.tv.subscription.TvSubSettingActivity"
@@ -181,6 +204,7 @@
             android:exported="false" />
         <activity
             android:name=".ui.mobile.UserAssetActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".ui.tv.assets.TvUserAssetActivity"
@@ -191,11 +215,13 @@
             android:exported="false" />
         <activity
             android:name=".ui.mobile.UserAssetUrlActivity"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="stateUnchanged|adjustResize"
             android:exported="false" />
 
         <activity
             android:name=".ui.mobile.SubEditActivity"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="stateUnchanged|adjustResize"
             android:exported="false" />
         <activity
@@ -219,12 +245,11 @@
 
         <activity
             android:name=".ui.mobile.BackupActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".ui.mobile.AboutActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.TranslatorsActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
 
         <service

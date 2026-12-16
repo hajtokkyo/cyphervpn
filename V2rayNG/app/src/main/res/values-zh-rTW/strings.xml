@@ -331,9 +331,11 @@
     <string name="title_privacy_policy">隱私權政策</string>
     <string name="title_qr_code">QR Code</string>
     <string name="title_about">關於</string>
+    <string name="title_telegram_channel">Telegram 頻道</string>
+    <string name="summary_telegram_channel">@cyphervpnss</string>
+    <string name="title_github_repo">GitHub 倉庫</string>
+    <string name="summary_github_repo">github.com/hajtokkyo/cyphervpn</string>
     <string name="title_source_code">原始碼</string>
-    <string name="title_oss_license">開放原始碼授權</string>
-    <string name="title_translators">翻譯貢獻者</string>
     <string name="title_tg_channel">Telegram 頻道</string>
     <string name="title_donate">捐贈</string>
 
@@ -438,7 +440,7 @@
     <string name="routing_settings_locked">鎖定中，匯入預設時不刪除此規則</string>
     <string name="routing_settings_domain" translatable="false">domain</string>
     <string name="routing_settings_ip" translatable="false">ip</string>
-    <string name="routing_settings_process">process (套件名稱 — 僅在使用 Xray TUN、開啟 routeOnly 且 Android 10+ 時可用)</string>
+    <string name="routing_settings_process">process (套件名稱, 僅在使用 Xray TUN、開啟 routeOnly 且 Android 10+ 時可用)</string>
     <string name="routing_settings_process_select">選取套件名稱</string>
     <string name="routing_settings_port" translatable="false">port</string>
     <string name="routing_settings_protocol" translatable="false">protocol</string>
@@ -760,9 +762,6 @@
     <string name="aether_custom_no_outbound">設定中沒有 SOCKS 出站連線到 %1$s:%2$d，而 Aether 命令在該處監聽</string>
     <string name="aether_custom_exit_node_selected">此設定中的某個負載平衡器或觀測器會選取標籤以 %1$s 開頭的出站，其中也包括 exit-node，即 Aether 核心向外連線所經的出站；請修改該選擇器</string>
     <string name="aether_custom_invalid_command">aetherCommand 必須是 Aether 核心的命令列文字，並在 --bind 後給出其監聽位址：%1$s</string>
-    <string name="title_bundled_cores">Bundled cores &amp; licenses</string>
-    <string name="summary_bundled_cores">This app bundles open-source cores under these licenses.</string>
-    <string name="desc_bundled_core_license">Bundled open-source core</string>
     <string-array name="aether_scan_entries">
         <item>極速</item>
         <item>均衡</item>
@@ -834,7 +833,7 @@
     <string name="cypher_connected">已連接</string>
     <string name="cypher_retry">重試</string>
     <string name="cypher_exit_ip_failed">無法驗證連接——没有流量通過隧道。</string>
-    <string name="cypher_home_subtitle">免費 VPN — 一鍵連接</string>
+    <string name="cypher_home_subtitle">免費 VPN, 一鍵連接</string>
     <string name="cypher_connect">連接</string>
     <string name="cypher_disconnect">斷開</string>
     <string name="cypher_connecting">連接中…</string>
@@ -942,7 +941,7 @@
     <string name="cypher_per_app_loading">正在加載應用…</string>
     <string name="cypher_sni_choice">SNI 選擇</string>
     <string name="cypher_sni_auto">自動</string>
-    <string name="cypher_sni_auto_summary">自動 — %1$s</string>
+    <string name="cypher_sni_auto_summary">自動, %1$s</string>
     <string name="cypher_sni_hint">下次連接的第一個 SNI 名稱；核心可能提升記住的可用名稱</string>
     <string name="cypher_sni_ping_label">到 SNI 主機的延迟</string>
     <string name="cypher_sni_ping_failed">失敗</string>
@@ -966,4 +965,50 @@
     <string name="cypher_connect_failed_guidance">連接失敗。請更改 SNI 或出口國家後重試。</string>
     <string name="cypher_change_sni">更改 SNI</string>
     <string name="cypher_change_exit_country">更改出口國家</string>
+    <string name="cypher_mode_aether">Aether</string>
+    <string name="cypher_mode_hint_aether">內建 WARP · 出口國家和 SNI</string>
+    <string name="cypher_mode_hint_servers">站長下發的伺服器 · 在下方選擇</string>
+    <string name="cypher_select_server_first">請先選擇一台伺服器</string>
+    <string name="cypher_connect_failed_guidance_servers">連接失敗。請選擇其他伺服器或重新整理列表後重試。</string>
+    <string name="cypher_change_server">更換伺服器</string>
+    <string name="cypher_settings_mode">目前模式</string>
+    <string name="cypher_selected_server">已選伺服器</string>
+    <string name="cypher_no_server_selected">尚未選擇伺服器</string>
+    <string name="cypher_user_exit">出口設定</string>
+    <string name="cypher_user_exit_hint">您自己的設定作為最終出口，位於 Aether 或伺服器之後。僅保存在本裝置上。</string>
+    <string name="cypher_user_exit_none">尚未儲存設定, 點按貼上</string>
+    <string name="cypher_user_exit_paste_title">貼上您的出口設定</string>
+    <string name="cypher_user_exit_paste_hint">一條 v2ray 設定連結（vless、vmess、trojan、shadowsocks、socks、hysteria2、wireguard）。它只保存在本裝置上，絕不會傳送給我們。</string>
+    <string name="cypher_user_exit_save">儲存並開啟</string>
+    <string name="cypher_user_exit_replace">替換</string>
+    <string name="cypher_user_exit_remove">刪除</string>
+    <string name="cypher_user_exit_invalid">這不是有效的設定。請檢查連結後重試。</string>
+    <string name="cypher_user_exit_warning">您的出口國家將變為您的設定出口所在國家。連接後會驗證並顯示真實出口。Psiphon 和 Tor 將關閉, 一次只能執行一個出口層。</string>
+    <string name="cypher_connect_failed_guidance_exit">連接失敗。您的出口設定可能已失效, 請替換或關閉後重試。</string>
+    <string name="cypher_server_auto">自動連接</string>
+    <string name="cypher_server_auto_hint">選擇真實延遲最低的可達伺服器；失敗時自動切換到下一台並明確提示。</string>
+    <string name="cypher_ping_test">延遲測試</string>
+    <string name="cypher_ping_testing">正在測量延遲…</string>
+    <string name="cypher_ping_no_response">無回應</string>
+    <string name="cypher_auto_failover">該伺服器失敗, 正在嘗試 %1$s</string>
+    <string name="cypher_auto_best">最佳伺服器：%1$s</string>
+    <string name="cypher_connect_auto">自動</string>
+    <string name="cypher_connect_manual">手動</string>
+    <string name="cypher_connect_auto_hint">先嘗試第一條路徑，失敗後再嘗試另一條。</string>
+    <string name="cypher_connect_manual_hint">只透過您選擇的路徑連接。</string>
+    <string name="cypher_auto_priority">先嘗試</string>
+    <string name="cypher_priority_aether_first">先 Aether</string>
+    <string name="cypher_priority_servers_first">先傳送的伺服器</string>
+    <string name="cypher_trying_aether">正在嘗試 Aether…</string>
+    <string name="cypher_trying_servers">正在嘗試傳送的伺服器…</string>
+    <string name="cypher_connected_via_aether">已透過 Aether 連接</string>
+    <string name="cypher_connected_via_servers">已透過傳送的伺服器連接</string>
+    <string name="cypher_auto_fallback_aether">傳送的伺服器失敗。正在嘗試 Aether…</string>
+    <string name="cypher_auto_fallback_servers">Aether 失敗。正在嘗試傳送的伺服器…</string>
+    <string name="cypher_auto_both_failed">兩條路徑都失敗了</string>
+    <string name="cypher_auto_both_failed_guidance">Aether 和傳送的伺服器都失敗了。請檢查網路，更換 SNI 或出口國家，重新整理伺服器清單後再試。</string>
+    <string name="cypher_theme_auto">自動</string>
+    <string name="cypher_theme_day">日間</string>
+    <string name="cypher_theme_night">夜間</string>
+    <string name="cypher_theme_cycle">主題：%1$s。點按可更改。</string>
 </resources>

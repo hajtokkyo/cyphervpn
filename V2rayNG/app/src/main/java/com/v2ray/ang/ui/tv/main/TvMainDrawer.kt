@@ -69,7 +69,10 @@ import androidx.tv.material3.ModalNavigationDrawer as TvModalNavigationDrawer
 import androidx.tv.material3.Text as TvText
 import androidx.tv.material3.lightColorScheme as tvColorScheme
 
-private val CypherFontFamily = FontFamily(Font(R.font.montserrat_thin))
+private val CypherFontFamily = FontFamily(
+    Font(R.font.vazirmatn_regular, androidx.compose.ui.text.font.FontWeight.Normal),
+    Font(R.font.vazirmatn_bold, androidx.compose.ui.text.font.FontWeight.Bold),
+)
 private val TvDrawerCollapsedWidth = 72.dp
 private val TvDrawerExpandedWidth = 272.dp
 private const val TV_DRAWER_WIDTH_ANIMATION_DURATION_MILLIS = 100

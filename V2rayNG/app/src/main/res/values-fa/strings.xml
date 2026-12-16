@@ -331,9 +331,11 @@
     <string name="title_privacy_policy">حریم خصوصی</string>
     <string name="title_qr_code">کد QR</string>
     <string name="title_about">درباره</string>
+    <string name="title_telegram_channel">کانال تلگرام</string>
+    <string name="summary_telegram_channel">@cyphervpnss</string>
+    <string name="title_github_repo">مخزن گیت‌هاب</string>
+    <string name="summary_github_repo">github.com/hajtokkyo/cyphervpn</string>
     <string name="title_source_code">کد منبع</string>
-    <string name="title_oss_license">مجوز های منبع باز</string>
-    <string name="title_translators">مترجمان</string>
     <string name="title_tg_channel">کانال تلگرام</string>
     <string name="title_donate">حمایت مالی</string>
 
@@ -440,7 +442,7 @@
     <string name="routing_settings_locked">قفل است، این قانون را هنگام وارد کردن از پیش تنظیم‌ ها حفظ کنید</string>
     <string name="routing_settings_domain" translatable="false">domain</string>
     <string name="routing_settings_ip" translatable="false">ip</string>
-    <string name="routing_settings_process">process (نام بسته — فقط هنگام استفاده از Xray TUN، فعال بودن routeOnly و Android 10+ پشتیبانی می‌شود)</string>
+    <string name="routing_settings_process">process (نام بسته, فقط هنگام استفاده از Xray TUN، فعال بودن routeOnly و Android 10+ پشتیبانی می‌شود)</string>
     <string name="routing_settings_process_select">انتخاب نام بسته</string>
     <string name="routing_settings_port" translatable="false">port</string>
     <string name="routing_settings_protocol" translatable="false">protocol</string>
@@ -762,9 +764,6 @@
     <string name="aether_custom_no_outbound">هیچ خروجی SOCKS در پیکربندی به %1$s:%2$d وصل نمی‌شود؛ فرمان Aether همان‌جا گوش می‌دهد</string>
     <string name="aether_custom_exit_node_selected">یک balancer یا observatory در این پیکربندی outbound هایی را برمی‌گزیند که تگشان با %1$s شروع می‌شود، و exit-node هم جزو آن‌هاست، همان outbound ـی که هستهٔ Aether از راه آن به بیرون وصل می‌شود؛ آن selector را تغییر دهید</string>
     <string name="aether_custom_invalid_command">aetherCommand باید خط فرمان هسته Aether به صورت متن باشد و نشانی گوش‌دادن آن پس از --bind بیاید: %1$s</string>
-    <string name="title_bundled_cores">هسته‌ها و مجوزها</string>
-    <string name="summary_bundled_cores">این برنامه هسته‌های متن‌باز را با این مجوزها همراه دارد.</string>
-    <string name="desc_bundled_core_license">هستهٔ متن‌باز همراه برنامه</string>
     <string-array name="aether_scan_entries">
         <item>توربو</item>
         <item>متعادل</item>
@@ -835,14 +834,14 @@
     <!-- Cypher home screen -->
     <string name="cypher_connected">متصل</string>
     <string name="cypher_retry">تلاش دوباره</string>
-    <string name="cypher_exit_ip_failed">اتصال تأیید نشد — ترافیکی از تونل عبور نکرد.</string>
-    <string name="cypher_home_subtitle">وی‌پی‌ان رایگان — با یک ضربه وصل شو</string>
+    <string name="cypher_exit_ip_failed">اتصال تأیید نشد, ترافیکی از تونل عبور نکرد.</string>
+    <string name="cypher_home_subtitle">وی‌پی‌ان رایگان, با یک ضربه وصل شو</string>
     <string name="cypher_connect">اتصال</string>
     <string name="cypher_disconnect">قطع اتصال</string>
     <string name="cypher_connecting">در حال اتصال…</string>
     <string name="cypher_preparing">در حال آماده‌سازی…</string>
     <string name="cypher_fetching_keys">در حال گرفتن کلیدهای WARP…</string>
-    <string name="cypher_prepare_failed">آماده‌سازی ناموفق بود — دوباره تلاش کنید</string>
+    <string name="cypher_prepare_failed">آماده‌سازی ناموفق بود, دوباره تلاش کنید</string>
     <string name="cypher_label_exit_ip">آی‌پی خروجی</string>
     <string name="cypher_label_sni">SNI</string>
     <string name="cypher_label_protocol">پروتکل</string>
@@ -872,7 +871,7 @@
     <string name="cypher_log_tor">تور: %1$s</string>
     <string name="cypher_kill_switch">کیل‌سوئیچ</string>
     <string name="cypher_kill_switch_hint">وقتی روشن است، اگر تونل قطع شود اینترنت مسدود می‌ماند و ترافیک مستقیم نمی‌شود</string>
-    <string name="cypher_kill_switch_blocked">کیل‌سوئیچ فعال — اینترنت مسدود است</string>
+    <string name="cypher_kill_switch_blocked">کیل‌سوئیچ فعال, اینترنت مسدود است</string>
     <string name="cypher_kill_switch_blocked_hint">تونل قطع شد. برای وصل شدن دوباره روی دکمه بزنید یا کیل‌سوئیچ را خاموش کنید</string>
     <string name="cypher_log_kill_switch">کیل‌سوئیچ: %1$s</string>
     <string name="cypher_log_kill_switch_blocked">کیل‌سوئیچ: تونل قطع شد، ترافیک مسدود ماند</string>
@@ -885,13 +884,13 @@
     <string name="cypher_logs">لاگ‌ها</string>
     <string name="cypher_logs_empty">هنوز لاگی ثبت نشده است. یک بار وصل شوید تا مراحل اتصال اینجا ثبت شود.</string>
     <string name="cypher_logs_cleared">لاگ پاک شد</string>
-    <string name="cypher_log_app_entry">ورود به برنامه — آماده‌سازی شروع شد</string>
+    <string name="cypher_log_app_entry">ورود به برنامه, آماده‌سازی شروع شد</string>
     <string name="cypher_log_keys_present">کلیدهای WARP از قبل ثبت شده‌اند</string>
     <string name="cypher_log_keys_fetching">در حال گرفتن کلیدهای WARP…</string>
     <string name="cypher_log_keys_done">کلیدهای WARP گرفته شد</string>
     <string name="cypher_log_keys_failed">گرفتن کلیدهای WARP ناموفق بود</string>
     <string name="cypher_log_warp_line">WARP: %1$s</string>
-    <string name="cypher_log_profile_built">پروفایل ساخته شد — نامزدهای SNI این ورود با %1$s شروع می‌شوند</string>
+    <string name="cypher_log_profile_built">پروفایل ساخته شد, نامزدهای SNI این ورود با %1$s شروع می‌شوند</string>
     <string name="cypher_log_ready">آماده‌سازی کامل شد</string>
     <string name="cypher_log_prepare_failed">آماده‌سازی ناموفق بود: %1$s</string>
     <string name="cypher_log_connect_tap">دکمه اتصال زده شد</string>
@@ -899,14 +898,14 @@
     <string name="cypher_log_psiphon">سایفون بعد از اتصال: %1$s</string>
     <string name="cypher_log_on">روشن</string>
     <string name="cypher_log_off">خاموش</string>
-    <string name="cypher_log_connect_start">شروع اتصال — %1$s، نامزدهای SNI با %2$s شروع می‌شوند، سایفون: %3$s</string>
-    <string name="cypher_log_tunnel_listening">تونل بالا آمد — در حال بررسی ترافیک واقعی…</string>
-    <string name="cypher_log_exit_ip_endpoint">بررسی آی‌پی خروجی — %1$s: %2$s</string>
-    <string name="cypher_log_exit_ip_ok">آی‌پی خروجی: %1$s — اتصال تأیید شد</string>
-    <string name="cypher_log_exit_ip_failed">بررسی آی‌پی خروجی ناموفق بود — سرویس متوقف شد</string>
+    <string name="cypher_log_connect_start">شروع اتصال, %1$s، نامزدهای SNI با %2$s شروع می‌شوند، سایفون: %3$s</string>
+    <string name="cypher_log_tunnel_listening">تونل بالا آمد, در حال بررسی ترافیک واقعی…</string>
+    <string name="cypher_log_exit_ip_endpoint">بررسی آی‌پی خروجی, %1$s: %2$s</string>
+    <string name="cypher_log_exit_ip_ok">آی‌پی خروجی: %1$s, اتصال تأیید شد</string>
+    <string name="cypher_log_exit_ip_failed">بررسی آی‌پی خروجی ناموفق بود, سرویس متوقف شد</string>
     <string name="cypher_log_aether_line">هسته: %1$s</string>
-    <string name="cypher_log_connect_retry">تلاش %1$d از %2$d — بررسی ترافیک ناموفق بود، اسکن دوباره با %3$s، نامزدهای SNI با %4$s شروع می‌شوند</string>
-    <string name="cypher_connecting_attempt">در حال اتصال — تلاش %1$d از %2$d</string>
+    <string name="cypher_log_connect_retry">تلاش %1$d از %2$d, بررسی ترافیک ناموفق بود، اسکن دوباره با %3$s، نامزدهای SNI با %4$s شروع می‌شوند</string>
+    <string name="cypher_connecting_attempt">در حال اتصال, تلاش %1$d از %2$d</string>
     <string name="cypher_log_core_exited">هسته اتصال خارج شد: %1$s</string>
     <string name="cypher_log_warmup_abandoned">انتظار برای تونل رها شد</string>
     <string name="cypher_log_start_failed">شروع سرویس ناموفق بود: %1$s</string>
@@ -918,12 +917,12 @@
     <string name="cypher_update_retry">بررسی دوباره</string>
     <string name="cypher_owner_configs">سرورها</string>
     <string name="cypher_owner_configs_loading">در حال بارگذاری سرورها…</string>
-    <string name="cypher_owner_configs_empty">هنوز سرور اضافه‌ای نیست — سرور شما سایفر وارپ است.</string>
+    <string name="cypher_owner_configs_empty">هنوز سرور اضافه‌ای نیست, سرور شما سایفر وارپ است.</string>
     <string name="cypher_warp_name">سایفر وارپ</string>
     <string name="cypher_settings_connection">اتصال</string>
     <string name="cypher_settings_appearance">ظاهر</string>
     <string name="cypher_settings_about">درباره</string>
-    <string name="cypher_settings_managed_note">سرور، پروتکل و مسیریابی توسط سایفر مدیریت می‌شوند — اینجا چیزی برای تنظیم نیست.</string>
+    <string name="cypher_settings_managed_note">سرور، پروتکل و مسیریابی توسط سایفر مدیریت می‌شوند, اینجا چیزی برای تنظیم نیست.</string>
     <string name="cypher_log_shared_configs_empty">کانفیگی از سوی مالک منتشر نشده است</string>
     <string name="cypher_log_shared_configs_count">کانفیگ‌های مالک بارگذاری شد: %1$s</string>
     <string name="cypher_log_shared_configs_failed">بارگذاری کانفیگ‌های مالک ناموفق بود: %1$s</string>
@@ -932,8 +931,8 @@
     <string name="cypher_refresh_servers">به‌روزرسانی سرورها</string>
     <string name="cypher_refresh_updated">سرورها به‌روزرسانی شد</string>
     <string name="cypher_refresh_current">سرورها همین حالا به‌روز هستند</string>
-    <string name="cypher_refresh_failed">به‌روزرسانی ناموفق بود — لیست قبلی نمایش داده می‌شود</string>
-    <string name="cypher_per_app_summary_off">خاموش — همهٔ برنامه‌ها از VPN استفاده می‌کنند</string>
+    <string name="cypher_refresh_failed">به‌روزرسانی ناموفق بود, لیست قبلی نمایش داده می‌شود</string>
+    <string name="cypher_per_app_summary_off">خاموش, همهٔ برنامه‌ها از VPN استفاده می‌کنند</string>
     <string name="cypher_per_app_summary_allow">%1$d برنامه از VPN استفاده می‌کنند، بقیه مستقیم متصل می‌شوند</string>
     <string name="cypher_per_app_summary_bypass">%1$d برنامه VPN را دور می‌زنند، بقیه از آن استفاده می‌کنند</string>
     <string name="cypher_per_app_hint">انتخاب کنید کدام برنامه‌ها از VPN عبور کنند</string>
@@ -944,7 +943,7 @@
     <string name="cypher_per_app_loading">در حال بارگذاری برنامه‌ها…</string>
     <string name="cypher_sni_choice">انتخاب SNI</string>
     <string name="cypher_sni_auto">خودکار</string>
-    <string name="cypher_sni_auto_summary">خودکار — %1$s</string>
+    <string name="cypher_sni_auto_summary">خودکار, %1$s</string>
     <string name="cypher_sni_hint">نام اول لیست SNI برای اتصال بعدی؛ هسته ممکن است نام موفق قبلی را جلو بیندازد</string>
     <string name="cypher_sni_ping_label">پینگ تا میزبان SNI</string>
     <string name="cypher_sni_ping_failed">ناموفق</string>
@@ -968,4 +967,50 @@
     <string name="cypher_connect_failed_guidance">اتصال ناموفق بود. SNI یا کشور خروجی را تغییر بدهید و دوباره تلاش کنید.</string>
     <string name="cypher_change_sni">تغییر SNI</string>
     <string name="cypher_change_exit_country">تغییر کشور خروجی</string>
+    <string name="cypher_mode_aether">Aether</string>
+    <string name="cypher_mode_hint_aether">وارپ داخلی · کشور خروجی و SNI</string>
+    <string name="cypher_mode_hint_servers">سرورهای ارسالی · یکی را انتخاب کنید</string>
+    <string name="cypher_select_server_first">اول یک سرور انتخاب کنید</string>
+    <string name="cypher_connect_failed_guidance_servers">اتصال ناموفق بود. سرور دیگری انتخاب کنید یا فهرست را به‌روز کنید و دوباره تلاش کنید.</string>
+    <string name="cypher_change_server">تغییر سرور</string>
+    <string name="cypher_settings_mode">حالت فعال</string>
+    <string name="cypher_selected_server">سرور انتخاب‌شده</string>
+    <string name="cypher_no_server_selected">هنوز سروری انتخاب نشده</string>
+    <string name="cypher_user_exit">کانفیگ خروجی</string>
+    <string name="cypher_user_exit_hint">کانفیگ خودتان به‌عنوان خروجی نهایی، بعد از Aether یا سرور. فقط روی همین دستگاه ذخیره می‌شود.</string>
+    <string name="cypher_user_exit_none">کانفیگی ذخیره نشده, برای چسباندن بزنید</string>
+    <string name="cypher_user_exit_paste_title">کانفیگ خروجی را بچسبانید</string>
+    <string name="cypher_user_exit_paste_hint">یک لینک کانفیگ v2ray ‏(vless، vmess، trojan، shadowsocks، socks، hysteria2، wireguard). روی همین دستگاه می‌ماند و هرگز برای ما ارسال نمی‌شود.</string>
+    <string name="cypher_user_exit_save">ذخیره و فعال‌سازی</string>
+    <string name="cypher_user_exit_replace">جایگزینی</string>
+    <string name="cypher_user_exit_remove">حذف</string>
+    <string name="cypher_user_exit_invalid">این کانفیگ معتبر نیست. لینک را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="cypher_user_exit_warning">کشور خروجی شما همان جایی می‌شود که کانفیگتان از آن خارج می‌شود. خروجی واقعی بعد از اتصال بررسی و نمایش داده می‌شود. سایفون و تور خاموش می‌شوند, هر بار فقط یک لایهٔ خروجی کار می‌کند.</string>
+    <string name="cypher_connect_failed_guidance_exit">اتصال ناموفق بود. شاید کانفیگ خروجی‌تان از کار افتاده باشد, آن را جایگزین یا خاموش کنید و دوباره تلاش کنید.</string>
+    <string name="cypher_server_auto">اتصال خودکار</string>
+    <string name="cypher_server_auto_hint">سرور در دسترس با کمترین پینگ واقعی را انتخاب می‌کند؛ اگر شکست بخورد به سرور بعدی می‌رود و اعلام می‌کند.</string>
+    <string name="cypher_ping_test">تست پینگ</string>
+    <string name="cypher_ping_testing">در حال اندازه‌گیری پینگ…</string>
+    <string name="cypher_ping_no_response">بدون پاسخ</string>
+    <string name="cypher_auto_failover">آن سرور شکست خورد, حالا %1$s را امتحان می‌کنیم</string>
+    <string name="cypher_auto_best">بهترین سرور: %1$s</string>
+    <string name="cypher_connect_auto">خودکار</string>
+    <string name="cypher_connect_manual">دستی</string>
+    <string name="cypher_connect_auto_hint">اول مسیر اول را امتحان می‌کند و اگر نشد سراغ مسیر دوم می‌رود.</string>
+    <string name="cypher_connect_manual_hint">فقط از مسیری وصل می‌شود که خودتان انتخاب می‌کنید.</string>
+    <string name="cypher_auto_priority">اول کدام مسیر</string>
+    <string name="cypher_priority_aether_first">اول Aether</string>
+    <string name="cypher_priority_servers_first">اول سرورهای ارسالی</string>
+    <string name="cypher_trying_aether">در حال امتحان Aether…</string>
+    <string name="cypher_trying_servers">در حال امتحان سرورهای ارسالی…</string>
+    <string name="cypher_connected_via_aether">متصل از راه Aether</string>
+    <string name="cypher_connected_via_servers">متصل از راه سرورهای ارسالی</string>
+    <string name="cypher_auto_fallback_aether">سرورهای ارسالی نشد. حالا Aether را امتحان می‌کنیم…</string>
+    <string name="cypher_auto_fallback_servers">Aether نشد. حالا سرورهای ارسالی را امتحان می‌کنیم…</string>
+    <string name="cypher_auto_both_failed">هر دو مسیر ناموفق بود</string>
+    <string name="cypher_auto_both_failed_guidance">هم Aether و هم سرورهای ارسالی ناموفق بودند. اینترنت را بررسی کنید، SNI یا کشور خروجی را عوض کنید، فهرست سرورها را به‌روز کنید و دوباره تلاش کنید.</string>
+    <string name="cypher_theme_auto">خودکار</string>
+    <string name="cypher_theme_day">روز</string>
+    <string name="cypher_theme_night">شب</string>
+    <string name="cypher_theme_cycle">تم: %1$s. برای تغییر ضربه بزنید.</string>
 </resources>

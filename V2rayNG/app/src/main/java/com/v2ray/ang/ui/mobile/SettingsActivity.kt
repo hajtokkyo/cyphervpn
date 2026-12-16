@@ -56,6 +56,7 @@ import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.core.CypherAppConfig
 import com.v2ray.ang.core.CypherLog
+import com.v2ray.ang.core.CypherHomeMode
 import com.v2ray.ang.core.CypherSni
 import com.v2ray.ang.core.CypherSniPing
 import com.v2ray.ang.enums.EConfigType
@@ -210,7 +211,30 @@ fun SettingsScreen(
             }
             Spacer(modifier = Modifier.height(8.dp))
 
+            // Two-mode home: settings follow the active mode. The
+            // banner names it in its logo-half colour; SNI belongs to
+            // Aether, the selected server to servers mode.
+            val homeMode = CypherHomeMode.fromStored(MmkvManager.getCypherHomeMode())
+                ?: CypherHomeMode.derived(MmkvManager.decodeSettingsString("CYPHER_OWNER_NAME"))
+            val serversMode = homeMode == CypherHomeMode.SERVERS
             CypherSettingsSection(title = stringResource(R.string.cypher_settings_connection))
+            CypherSettingsMenuRow(
+                title = stringResource(R.string.cypher_settings_mode),
+                summary = stringResource(
+                    if (serversMode) R.string.cypher_owner_configs
+                    else R.string.cypher_mode_aether,
+                ),
+                onClick = { onBackClick() },
+            )
+            if (serversMode) {
+                CypherSettingsMenuRow(
+                    title = stringResource(R.string.cypher_selected_server),
+                    summary = MmkvManager.decodeSettingsString("CYPHER_OWNER_NAME")
+                        ?: MmkvManager.getCypherOwnerRememberedName()
+                        ?: stringResource(R.string.cypher_no_server_selected),
+                    onClick = { onBackClick() },
+                )
+            }
             CypherSettingsSwitchRow(
                 title = stringResource(R.string.cypher_kill_switch),
                 summary = if (killSwitchBlocked) {
@@ -221,6 +245,7 @@ fun SettingsScreen(
                 checked = killSwitch,
                 onCheckedChange = { enabled ->
                     MmkvManager.setCypherKillSwitchEnabled(enabled)
+                    MmkvManager.setCypherKillSwitchFor(serversMode, enabled)
                     killSwitch = enabled
                     CypherLog.append(
                         context,
@@ -247,7 +272,7 @@ fun SettingsScreen(
                     context.startActivity(Intent(context, PerAppProxyActivity::class.java))
                 },
             )
-            CypherSniSelectorRow(openInitially = openSniPicker)
+            if (!serversMode) CypherSniSelectorRow(openInitially = openSniPicker)
             CypherSettingsSwitchRow(
                 title = stringResource(R.string.title_pref_is_booted),
                 summary = stringResource(R.string.summary_pref_is_booted),
@@ -380,7 +405,7 @@ private fun CypherSettingsSwitchRow(
             enabled = enabled,
             colors = SwitchDefaults.colors(
                 checkedTrackColor = colors.accent,
-                checkedThumbColor = colors.onButton,
+                checkedThumbColor = colors.card,
                 uncheckedTrackColor = colors.cardBorder,
                 uncheckedThumbColor = colors.subtitle,
             ),

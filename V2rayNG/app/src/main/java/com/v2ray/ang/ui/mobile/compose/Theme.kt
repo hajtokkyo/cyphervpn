@@ -6,6 +6,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -20,101 +21,156 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.core.view.WindowCompat
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.R
 import com.v2ray.ang.handler.AppNotificationManager
 import com.v2ray.ang.handler.MmkvManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
+/**
+ * Cypher typeface (owner order 2026-12-16): Vazirmatn across the UI.
+ * It is a clean Persian/Arabic face with Latin, and scripts it does
+ * not cover (Chinese, Russian, and the rest) fall back to the system
+ * font for those glyphs, so every shipped language stays readable.
+ * The font files are unmodified under the SIL Open Font License 1.1;
+ * the licence ships in assets/fonts/Vazirmatn-OFL.txt. Only Regular
+ * and Bold are bundled: medium and semibold map to them instead of
+ * synthesised weights.
+ */
+val CypherFontFamily = FontFamily(
+    Font(R.font.vazirmatn_regular, FontWeight.Normal),
+    Font(R.font.vazirmatn_regular, FontWeight.Medium),
+    Font(R.font.vazirmatn_bold, FontWeight.SemiBold),
+    Font(R.font.vazirmatn_bold, FontWeight.Bold),
+)
+
+/** Material 3 type scale in Vazirmatn; sizes stay the platform scale. */
+private val CypherTypography = Typography().let { base ->
+    fun TextStyle.cypher(): TextStyle = copy(fontFamily = CypherFontFamily)
+    Typography(
+        displayLarge = base.displayLarge.cypher(),
+        displayMedium = base.displayMedium.cypher(),
+        displaySmall = base.displaySmall.cypher(),
+        headlineLarge = base.headlineLarge.cypher(),
+        headlineMedium = base.headlineMedium.cypher(),
+        headlineSmall = base.headlineSmall.cypher(),
+        titleLarge = base.titleLarge.cypher(),
+        titleMedium = base.titleMedium.cypher(),
+        titleSmall = base.titleSmall.cypher(),
+        bodyLarge = base.bodyLarge.cypher(),
+        bodyMedium = base.bodyMedium.cypher(),
+        bodySmall = base.bodySmall.cypher(),
+        labelLarge = base.labelLarge.cypher(),
+        labelMedium = base.labelMedium.cypher(),
+        labelSmall = base.labelSmall.cypher(),
+    )
+}
+
+/**
+ * Native Material 3 schemes on the same calm neutrals as the Cypher
+ * home palette: blue is the primary (the Aether logo half), pink the
+ * secondary (the servers half), each only where it names its path.
+ * Text pairs meet WCAG AA in both themes.
+ */
 private val LightColor = lightColorScheme(
-    primary = Color(0xFF4F46E5), // Cypher indigo
-    onPrimary = Color(0xFFFFFFFF), // White
-    primaryContainer = Color(0xFFE0E7FF), // Indigo tint
-    onPrimaryContainer = Color(0xFF1E1B4B), // Deep indigo
-    secondary = Color(0xFF7C3AED), // Cypher violet
-    onSecondary = Color(0xFFFFFFFF), // White
-    secondaryContainer = Color(0xFFEDE9FE), // Violet tint
-    onSecondaryContainer = Color(0xFF2E1065), // Deep violet
-    tertiary = Color(0xFF009966), // Green
-    onTertiary = Color(0xFFFFFFFF), // White
-    tertiaryContainer = Color(0xFFA0F2D0), // Light Green
-    onTertiaryContainer = Color(0xFF00201A), // Dark Teal
-    error = Color(0xFFBA1A1A), // Red
-    errorContainer = Color(0xFFFFDAD6), // Light Red
-    onError = Color(0xFFFFFFFF), // White
-    onErrorContainer = Color(0xFF410002), // Dark Red
-    background = Color(0xFFF5F6FF), // Indigo-tinted white
-    onBackground = Color(0xFF111827), // Near Black
-    surface = Color(0xFFFFFFFF), // White
-    onSurface = Color(0xFF1C1B1F), // Near Black
-    surfaceVariant = Color(0xFFE7E0EC), // Light Purple Gray
-    onSurfaceVariant = Color(0xFF49454F), // Dark Gray
-    outline = Color(0xFF79747E), // Medium Gray
-    outlineVariant = Color(0xFFCAC4D0), // Light Gray
-    inverseSurface = Color(0xFF313033), // Dark Gray
-    inverseOnSurface = Color(0xFFF4EFF4), // Very Light Gray
-    inversePrimary = Color(0xFFA5B4FC), // Light indigo
-    scrim = Color(0xFF000000), // Black
-    surfaceTint = Color(0xFF4F46E5), // Cypher indigo
-    surfaceContainerLowest = Color(0xFFFFFFFF), // White
-    surfaceContainerLow = Color(0xFFF7F7F7), // Very Light Gray
-    surfaceContainer = Color(0xFFF1F1F1), // Light Gray
-    surfaceContainerHigh = Color(0xFFEBEBEB), // Light Gray
-    surfaceContainerHighest = Color(0xFFE5E5E5), // Light Gray
+    primary = Color(0xFF0B5FA5),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFE8F1F9),
+    onPrimaryContainer = Color(0xFF0B3A5F),
+    secondary = Color(0xFFB0124F),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFFBEAF1),
+    onSecondaryContainer = Color(0xFF5F0A2B),
+    tertiary = Color(0xFF0E7A3E),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFE2F2E7),
+    onTertiaryContainer = Color(0xFF0A3D20),
+    error = Color(0xFFB3261E),
+    errorContainer = Color(0xFFF9DEDC),
+    onError = Color(0xFFFFFFFF),
+    onErrorContainer = Color(0xFF410E0B),
+    background = Color(0xFFF7F8FA),
+    onBackground = Color(0xFF14181F),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF14181F),
+    surfaceVariant = Color(0xFFE9EDF2),
+    onSurfaceVariant = Color(0xFF4A5568),
+    outline = Color(0xFF6B7686),
+    outlineVariant = Color(0xFFD8DEE6),
+    inverseSurface = Color(0xFF232830),
+    inverseOnSurface = Color(0xFFF2F4F8),
+    inversePrimary = Color(0xFF8FC7F5),
+    scrim = Color(0xFF000000),
+    surfaceTint = Color(0xFF0B5FA5),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF7F8FA),
+    surfaceContainer = Color(0xFFF1F3F6),
+    surfaceContainerHigh = Color(0xFFE9EDF2),
+    surfaceContainerHighest = Color(0xFFE2E7EE),
 )
 
 private val DarkColor = darkColorScheme(
-    primary = Color(0xFF818CF8), // Cypher indigo (dark)
-    onPrimary = Color(0xFF1E1B4B), // Deep indigo
-    primaryContainer = Color(0xFF3730A3), // Indigo
-    onPrimaryContainer = Color(0xFFE0E7FF), // Indigo tint
-    secondary = Color(0xFFA78BFA), // Cypher violet (dark)
-    onSecondary = Color(0xFF2E1065), // Deep violet
-    secondaryContainer = Color(0xFF4C1D95), // Violet
-    onSecondaryContainer = Color(0xFFEDE9FE), // Violet tint
-    tertiary = Color(0xFF83D6B5), // Mint Green
-    onTertiary = Color(0xFF00382E), // Dark Teal
-    tertiaryContainer = Color(0xFF005143), // Teal
-    onTertiaryContainer = Color(0xFFA0F2D0), // Light Green
-    error = Color(0xFFFFB4AB), // Light Red
-    errorContainer = Color(0xFF93000A), // Dark Red
-    onError = Color(0xFF690005), // Deep Red
-    onErrorContainer = Color(0xFFFFDAD6), // Light Red
-    background = Color(0xFF0E0E24), // Cypher deep indigo
-    onBackground = Color(0xFFE6E1E5), // Light Gray
-    surface = Color(0xFF171733), // Cypher indigo surface
-    onSurface = Color(0xFFE6E1E5), // Light Gray
-    surfaceVariant = Color(0xFF49454F), // Dark Gray
-    onSurfaceVariant = Color(0xFFCAC4D0), // Light Gray
-    outline = Color(0xFF938F99), // Grayish Purple
-    outlineVariant = Color(0xFF49454F), // Dark Gray
-    inverseSurface = Color(0xFFE6E1E5), // Light Gray
-    inverseOnSurface = Color(0xFF1C1B1F), // Near Black
-    inversePrimary = Color(0xFF4F46E5), // Cypher indigo
-    scrim = Color(0xFF000000), // Black
-    surfaceTint = Color(0xFF818CF8), // Cypher indigo (dark)
-    surfaceContainerLowest = Color(0xFF0F0F12), // Near Black
-    surfaceContainerLow = Color(0xFF1A191D), // Dark Gray
-    surfaceContainer = Color(0xFF1E1D21), // Dark Gray
-    surfaceContainerHigh = Color(0xFF282729), // Dark Gray
-    surfaceContainerHighest = Color(0xFF333234), // Dark Gray
+    primary = Color(0xFF8FC7F5),
+    onPrimary = Color(0xFF0B3A5F),
+    primaryContainer = Color(0xFF16283A),
+    onPrimaryContainer = Color(0xFFD6EAFB),
+    secondary = Color(0xFFF59AC0),
+    onSecondary = Color(0xFF5F0A2B),
+    secondaryContainer = Color(0xFF331A26),
+    onSecondaryContainer = Color(0xFFFBDCE9),
+    tertiary = Color(0xFF7BD88F),
+    onTertiary = Color(0xFF0A3D20),
+    tertiaryContainer = Color(0xFF14301E),
+    onTertiaryContainer = Color(0xFFD9F2DF),
+    error = Color(0xFFF2B8B5),
+    errorContainer = Color(0xFF8C1D18),
+    onError = Color(0xFF601410),
+    onErrorContainer = Color(0xFFF9DEDC),
+    background = Color(0xFF101318),
+    onBackground = Color(0xFFF2F4F8),
+    surface = Color(0xFF1A1F27),
+    onSurface = Color(0xFFF2F4F8),
+    surfaceVariant = Color(0xFF2E3642),
+    onSurfaceVariant = Color(0xFFB8C0CC),
+    outline = Color(0xFF8A94A3),
+    outlineVariant = Color(0xFF2E3642),
+    inverseSurface = Color(0xFFE9EDF2),
+    inverseOnSurface = Color(0xFF14181F),
+    inversePrimary = Color(0xFF0B5FA5),
+    scrim = Color(0xFF000000),
+    surfaceTint = Color(0xFF8FC7F5),
+    surfaceContainerLowest = Color(0xFF0C0F13),
+    surfaceContainerLow = Color(0xFF14181F),
+    surfaceContainer = Color(0xFF1A1F27),
+    surfaceContainerHigh = Color(0xFF232A34),
+    surfaceContainerHighest = Color(0xFF2E3642),
 )
 
 // Semantic Colors
-val colorPing = Color(0xFF009966) // Green
-val colorPingRed = Color(0xFFFF0099) // Pink Red
-val colorConfigType = Color(0xFF4F46E5) // Cypher indigo
-val colorFabActive = Color(0xFF4F46E5) // Cypher indigo
-val colorFabInactiveLight = Color(0xFF9C9C9C) // Gray
-val colorFabInactiveDark = Color(0xFF646464) // Dark Gray
-val dividerColorLight = Color(0xFFE0E0E0) // Light Gray
-val dividerColorDark = Color(0xFF424242) // Dark Gray
+val colorPing = Color(0xFF0E7A3E)
+val colorPingRed = Color(0xFFB3261E)
+val colorConfigType = Color(0xFF0B5FA5)
+val colorFabActive = Color(0xFF0B5FA5)
+val colorFabInactiveLight = Color(0xFF6B7686)
+val colorFabInactiveDark = Color(0xFF8A94A3)
+val dividerColorLight = Color(0xFFD8DEE6)
+val dividerColorDark = Color(0xFF2E3642)
 
 object ThemeManager {
+    /** Stored theme choice: "0" automatic (system), "1" day, "2" night. */
+    const val MODE_AUTO = "0"
+    const val MODE_DAY = "1"
+    const val MODE_NIGHT = "2"
+
     private val _themeMode = MutableStateFlow(
-        MmkvManager.decodeSettingsString(AppConfig.PREF_UI_MODE_NIGHT, "0") ?: "0"
+        MmkvManager.decodeSettingsString(AppConfig.PREF_UI_MODE_NIGHT, MODE_AUTO) ?: MODE_AUTO
     )
     val themeMode: StateFlow<String> = _themeMode.asStateFlow()
 
@@ -128,6 +184,17 @@ object ThemeManager {
         _themeMode.value = mode
     }
 
+    /** The home sun/moon button: automatic, then day, then night, then automatic. */
+    fun cycleThemeMode() {
+        setThemeMode(
+            when (_themeMode.value) {
+                MODE_AUTO -> MODE_DAY
+                MODE_DAY -> MODE_NIGHT
+                else -> MODE_AUTO
+            },
+        )
+    }
+
     fun setDynamicColorEnabled(enabled: Boolean) {
         MmkvManager.encodeSettings(AppConfig.PREF_DYNAMIC_COLOR, enabled)
         _dynamicColorEnabled.value = enabled
@@ -135,7 +202,7 @@ object ThemeManager {
 
     fun refresh() {
         _themeMode.value =
-            MmkvManager.decodeSettingsString(AppConfig.PREF_UI_MODE_NIGHT, "0") ?: "0"
+            MmkvManager.decodeSettingsString(AppConfig.PREF_UI_MODE_NIGHT, MODE_AUTO) ?: MODE_AUTO
         _dynamicColorEnabled.value =
             MmkvManager.decodeSettingsBool(AppConfig.PREF_DYNAMIC_COLOR, true)
     }
@@ -145,8 +212,8 @@ object ThemeManager {
 fun resolveDarkTheme(): Boolean {
     val mode by ThemeManager.themeMode.collectAsState()
     return when (mode) {
-        "1" -> false
-        "2" -> true
+        ThemeManager.MODE_DAY -> false
+        ThemeManager.MODE_NIGHT -> true
         else -> isSystemInDarkTheme()
     }
 }
@@ -185,7 +252,8 @@ fun AppTheme(
         LocalAppNotification provides AppNotificationManager
     ) {
         MaterialTheme(
-            colorScheme = colorScheme
+            colorScheme = colorScheme,
+            typography = CypherTypography
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 AppNotificationBridge()

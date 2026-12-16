@@ -88,6 +88,45 @@ object MmkvManager {
     private const val KEY_CYPHER_LAST_VERIFIED_EXIT_COUNTRY = "CYPHER_LAST_VERIFIED_EXIT_COUNTRY"
     private const val KEY_CYPHER_SNI_CHOICE = "CYPHER_SNI_CHOICE"
 
+    /**
+     * Cypher two-mode home (owner order 2026-12-16): the active mode
+     * (AETHER / SERVERS, see CypherHomeMode), the owner server name the
+     * servers mode remembers while Aether is active (name only, like
+     * every owner-config surface), and each mode's own post-hop and
+     * kill-switch choices. The app-wide post-hop / kill-switch keys
+     * above always hold the ACTIVE mode's values, because the daemon
+     * reads those; switching mode copies the target mode's remembered
+     * values into them. Absent per-mode values mean "never set in that
+     * mode" and inherit the active value on first switch.
+     */
+    private const val KEY_CYPHER_HOME_MODE = "CYPHER_HOME_MODE"
+    private const val KEY_CYPHER_OWNER_REMEMBERED_NAME = "CYPHER_OWNER_REMEMBERED_NAME"
+    private const val KEY_CYPHER_POST_HOP_AETHER = "CYPHER_POST_HOP_AETHER"
+    private const val KEY_CYPHER_POST_HOP_SERVERS = "CYPHER_POST_HOP_SERVERS"
+    private const val KEY_CYPHER_KILL_SWITCH_AETHER = "CYPHER_KILL_SWITCH_AETHER"
+    private const val KEY_CYPHER_KILL_SWITCH_SERVERS = "CYPHER_KILL_SWITCH_SERVERS"
+
+    /**
+     * Cypher user exit config («کانفیگ خروجی»): the URI the user pasted
+     * and the name/protocol the UI may show. Device-only storage — it
+     * is never sent to the owner's servers, bot or delivery, and the
+     * URI is never displayed back or logged.
+     */
+    private const val KEY_CYPHER_USER_EXIT_URI = "CYPHER_USER_EXIT_URI"
+    private const val KEY_CYPHER_USER_EXIT_NAME = "CYPHER_USER_EXIT_NAME"
+    private const val KEY_CYPHER_USER_EXIT_PROTOCOL = "CYPHER_USER_EXIT_PROTOCOL"
+    private const val KEY_CYPHER_USER_EXIT_WARNING_HIDDEN = "CYPHER_USER_EXIT_WARNING_HIDDEN"
+    private const val KEY_CYPHER_SERVER_AUTO = "CYPHER_SERVER_AUTO"
+
+    /**
+     * Cypher connection selection (owner order 2026-12-16): automatic
+     * with fallback, or manual path only, plus which path automatic
+     * tries first (see CypherConnectMode). Absent reads as manual,
+     * Aether first, the behaviour before the selection existed.
+     */
+    private const val KEY_CYPHER_CONNECT_SELECTION = "CYPHER_CONNECT_SELECTION"
+    private const val KEY_CYPHER_AUTO_PRIORITY = "CYPHER_AUTO_PRIORITY"
+
     /** The verified exit IP, SNI and exit country of the last session that passed the exit check. */
     data class CypherSessionInfo(val exitIp: String?, val sni: String?, val exitCountry: String? = null)
 
@@ -334,6 +373,111 @@ object MmkvManager {
     /** Cypher: persists the warning-dialog opt-out (see above). */
     fun setCypherPostHopWarningHidden(hidden: Boolean) {
         mainStorage.encode(KEY_CYPHER_POST_HOP_WARNING_HIDDEN, hidden)
+    }
+
+    /** Cypher: the stored home mode name, or null before the two-mode switch first stored one. */
+    fun getCypherHomeMode(): String? = mainStorage.decodeString(KEY_CYPHER_HOME_MODE)
+
+    /** Cypher: stores the home mode name (see CypherHomeMode). */
+    fun setCypherHomeMode(mode: String) {
+        mainStorage.encode(KEY_CYPHER_HOME_MODE, mode)
+    }
+
+    /** Cypher: the server name servers mode remembers across Aether use, or null when none was chosen. */
+    fun getCypherOwnerRememberedName(): String? =
+        mainStorage.decodeString(KEY_CYPHER_OWNER_REMEMBERED_NAME)
+
+    /** Cypher: remembers (or forgets, with null) the servers-mode selection by name only. */
+    fun setCypherOwnerRememberedName(name: String?) {
+        if (name.isNullOrBlank()) {
+            mainStorage.removeValueForKey(KEY_CYPHER_OWNER_REMEMBERED_NAME)
+        } else {
+            mainStorage.encode(KEY_CYPHER_OWNER_REMEMBERED_NAME, name)
+        }
+    }
+
+    /** Cypher: one mode's remembered post-hop name; [servers] picks the servers copy. */
+    fun getCypherPostHopModeFor(servers: Boolean): String? =
+        mainStorage.decodeString(
+            if (servers) KEY_CYPHER_POST_HOP_SERVERS else KEY_CYPHER_POST_HOP_AETHER,
+        )
+
+    /** Cypher: stores one mode's remembered post-hop name. */
+    fun setCypherPostHopModeFor(servers: Boolean, mode: String) {
+        mainStorage.encode(
+            if (servers) KEY_CYPHER_POST_HOP_SERVERS else KEY_CYPHER_POST_HOP_AETHER,
+            mode,
+        )
+    }
+
+    /** Cypher: one mode's remembered kill-switch choice, or null when never set in that mode. */
+    fun getCypherKillSwitchFor(servers: Boolean): Boolean? {
+        val key = if (servers) KEY_CYPHER_KILL_SWITCH_SERVERS else KEY_CYPHER_KILL_SWITCH_AETHER
+        return if (mainStorage.containsKey(key)) mainStorage.decodeBool(key, false) else null
+    }
+
+    /** Cypher: stores one mode's remembered kill-switch choice. */
+    fun setCypherKillSwitchFor(servers: Boolean, enabled: Boolean) {
+        mainStorage.encode(
+            if (servers) KEY_CYPHER_KILL_SWITCH_SERVERS else KEY_CYPHER_KILL_SWITCH_AETHER,
+            enabled,
+        )
+    }
+
+    /** Cypher servers mode: auto-connect (best real ping) vs manual choice, remembered. */
+    fun isCypherServerAuto(): Boolean = mainStorage.decodeBool(KEY_CYPHER_SERVER_AUTO, false)
+
+    fun setCypherServerAuto(auto: Boolean) {
+        mainStorage.encode(KEY_CYPHER_SERVER_AUTO, auto)
+    }
+
+    /** Cypher: the stored automatic/manual selection name, or null before it was ever set. */
+    fun getCypherConnectSelection(): String? =
+        mainStorage.decodeString(KEY_CYPHER_CONNECT_SELECTION)
+
+    fun setCypherConnectSelection(selection: String) {
+        mainStorage.encode(KEY_CYPHER_CONNECT_SELECTION, selection)
+    }
+
+    /** Cypher: the stored automatic priority name, or null before it was ever set. */
+    fun getCypherAutoPriority(): String? =
+        mainStorage.decodeString(KEY_CYPHER_AUTO_PRIORITY)
+
+    fun setCypherAutoPriority(priority: String) {
+        mainStorage.encode(KEY_CYPHER_AUTO_PRIORITY, priority)
+    }
+
+    /** Cypher: the stored user exit config URI, or null when none is saved. Never log it. */
+    fun getCypherUserExitUri(): String? = mainStorage.decodeString(KEY_CYPHER_USER_EXIT_URI)
+
+    /** Cypher: the user exit config's display name, or null when none is saved. */
+    fun getCypherUserExitName(): String? = mainStorage.decodeString(KEY_CYPHER_USER_EXIT_NAME)
+
+    /** Cypher: the user exit config's protocol label, or null when none is saved. */
+    fun getCypherUserExitProtocol(): String? =
+        mainStorage.decodeString(KEY_CYPHER_USER_EXIT_PROTOCOL)
+
+    /** Cypher: saves the user exit config (device only) with its display name/protocol. */
+    fun setCypherUserExit(uri: String, name: String, protocol: String) {
+        mainStorage.encode(KEY_CYPHER_USER_EXIT_URI, uri)
+        mainStorage.encode(KEY_CYPHER_USER_EXIT_NAME, name)
+        mainStorage.encode(KEY_CYPHER_USER_EXIT_PROTOCOL, protocol)
+    }
+
+    /** Cypher: removes the user exit config from the device. */
+    fun clearCypherUserExit() {
+        mainStorage.removeValueForKey(KEY_CYPHER_USER_EXIT_URI)
+        mainStorage.removeValueForKey(KEY_CYPHER_USER_EXIT_NAME)
+        mainStorage.removeValueForKey(KEY_CYPHER_USER_EXIT_PROTOCOL)
+    }
+
+    /** Cypher: whether the user opted out of the user-exit warning dialog. */
+    fun isCypherUserExitWarningHidden(): Boolean =
+        mainStorage.decodeBool(KEY_CYPHER_USER_EXIT_WARNING_HIDDEN, false)
+
+    /** Cypher: persists the user-exit warning opt-out. */
+    fun setCypherUserExitWarningHidden(hidden: Boolean) {
+        mainStorage.encode(KEY_CYPHER_USER_EXIT_WARNING_HIDDEN, hidden)
     }
 
     /**

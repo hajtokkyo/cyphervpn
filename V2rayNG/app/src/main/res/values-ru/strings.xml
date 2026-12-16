@@ -209,7 +209,7 @@
     <string name="title_core_settings">Настройки ядра</string>
     <string name="title_vpn_settings">Настройки VPN</string>
     <string name="title_pref_per_app_proxy">Прокси для выбранных приложений</string>
-    <string name="summary_pref_per_app_proxy">Основной: выбранное приложение соединяется через прокси, не выбранное — напрямую;\nОбход: выбранное приложение соединяется напрямую, не выбранное — через прокси.\nВ меню можно автоматически выбрать приложения, которые должны использовать прокси.</string>
+    <string name="summary_pref_per_app_proxy">Основной: выбранное приложение соединяется через прокси, не выбранное, напрямую;\nОбход: выбранное приложение соединяется напрямую, не выбранное, через прокси.\nВ меню можно автоматически выбрать приложения, которые должны использовать прокси.</string>
     <string name="title_pref_is_booted">Автоподключение при загрузке устройства</string>
     <string name="summary_pref_is_booted">Автоматически подключаться к выбранному серверу после загрузки устройства. Android может ограничивать запуск в фоне.</string>
     <string name="title_system_vpn_settings">Системные настройки VPN</string>
@@ -331,9 +331,11 @@
     <string name="title_privacy_policy">Политика конфиденциальности</string>
     <string name="title_qr_code">QR-код</string>
     <string name="title_about">О приложении</string>
+    <string name="title_telegram_channel">Telegram-канал</string>
+    <string name="summary_telegram_channel">@cyphervpnss</string>
+    <string name="title_github_repo">Репозиторий GitHub</string>
+    <string name="summary_github_repo">github.com/hajtokkyo/cyphervpn</string>
     <string name="title_source_code">Исходный код</string>
-    <string name="title_oss_license">Лицензии открытого исходного кода</string>
-    <string name="title_translators">Переводчики</string>
     <string name="title_tg_channel">Telegram-канал</string>
     <string name="title_donate">Пожертвовать</string>
 
@@ -444,7 +446,7 @@
     <string name="routing_settings_locked">Постоянное (сохранится при импорте правил)</string>
     <string name="routing_settings_domain" translatable="false">domain</string>
     <string name="routing_settings_ip" translatable="false">ip</string>
-    <string name="routing_settings_process">process (имя пакета — поддерживается только при использовании Xray TUN, включённой функции «Домен только для маршрутизации (routeOnly)» и Android 10+)</string>
+    <string name="routing_settings_process">process (имя пакета, поддерживается только при использовании Xray TUN, включённой функции «Домен только для маршрутизации (routeOnly)» и Android 10+)</string>
     <string name="routing_settings_process_select">Выбор названия пакета</string>
     <string name="routing_settings_port" translatable="false">port</string>
     <string name="routing_settings_protocol" translatable="false">protocol</string>
@@ -467,7 +469,7 @@
 
     <string name="import_subscription_success">Подписка импортирована</string>
     <string name="import_subscription_failure">Невозможно импортировать подписку</string>
-    <string name="title_pref_hysteria_port_hopping_interval">Интервал смены порта (секунды или от — до)</string>
+    <string name="title_pref_hysteria_port_hopping_interval">Интервал смены порта (секунды или от, до)</string>
     <string name="title_observatory_settings">Настройки контроля соединений</string>
     <string name="title_pref_observatory_least_ping_interval">Интервал leastPing</string>
     <string name="title_pref_observatory_least_load_interval">Интервал leastLoad</string>
@@ -629,11 +631,11 @@
     <string name="toast_profile_name_not_found">Профиль с именем «%1$s» не найден</string>
     <string name="toast_profile_name_duplicate">Найдено два профиля с именем «%1$s»; переименуйте один из них</string>
     <string name="toast_profile_no_server">У профиля «%1$s» нет адреса сервера, поэтому цепочка прокси не может пройти через него</string>
-    <string name="toast_profile_group_not_fallback">«%1$s» — политика группы, а политика группы не может быть резервным исходящим подключением; выберите другой профиль</string>
-    <string name="toast_profile_group_not_hop">«%1$s» — политика группы, поэтому цепочка прокси не может пройти через неё; выберите другой профиль</string>
-    <string name="toast_profile_chain_not_hop">«%1$s» — цепочка прокси, поэтому другая цепочка прокси не может пройти через неё; выберите другой профиль</string>
-    <string name="toast_profile_custom_not_hop">«%1$s» — пользовательская конфигурация, поэтому цепочка прокси не может пройти через неё; выберите другой профиль</string>
-    <string name="toast_profile_custom_not_fallback">«%1$s» — пользовательская конфигурация, а пользовательская конфигурация не может быть резервным исходящим подключением; выберите другой профиль</string>
+    <string name="toast_profile_group_not_fallback">«%1$s», политика группы, а политика группы не может быть резервным исходящим подключением; выберите другой профиль</string>
+    <string name="toast_profile_group_not_hop">«%1$s», политика группы, поэтому цепочка прокси не может пройти через неё; выберите другой профиль</string>
+    <string name="toast_profile_chain_not_hop">«%1$s», цепочка прокси, поэтому другая цепочка прокси не может пройти через неё; выберите другой профиль</string>
+    <string name="toast_profile_custom_not_hop">«%1$s», пользовательская конфигурация, поэтому цепочка прокси не может пройти через неё; выберите другой профиль</string>
+    <string name="toast_profile_custom_not_fallback">«%1$s», пользовательская конфигурация, а пользовательская конфигурация не может быть резервным исходящим подключением; выберите другой профиль</string>
     <string name="aether_keys_hint_fragment">Отправляет ClientHello запросов к WARP API по частям, для сетей, которые фильтруют имя API</string>
     <string name="aether_lab_fragment">Фрагментировать ClientHello</string>
     <string name="aether_lab_fragment_size">Размер фрагментов (байт)</string>
@@ -651,18 +653,18 @@
     <string name="aether_same_hop">Узлы должны иметь разные адреса</string>
     <string name="aether_invalid_fragment">Укажите число или диапазон, например 16-32: размер 1–4096 байт, задержка 0–1000 мс</string>
     <string name="aether_listen_port_taken">Порт %1$d, который слушает ядро Aether, занят одним из входящих (inbound) этой конфигурации, например портом локального прокси или портом на три выше порта прослушивания Aether; измените порт прослушивания Aether в настройках или порты команды</string>
-    <string name="aether_secondary_port_taken">Один из входящих (inbound) этой конфигурации уже слушает порт %1$d — порт на три выше порта прослушивания Aether, через который ядро Aether выходит наружу; измените порт прослушивания Aether в настройках</string>
+    <string name="aether_secondary_port_taken">Один из входящих (inbound) этой конфигурации уже слушает порт %1$d, порт на три выше порта прослушивания Aether, через который ядро Aether выходит наружу; измените порт прослушивания Aether в настройках</string>
     <string name="aether_listen_port_in_use">Порт %1$d, который слушает ядро Aether, занят другим приложением; измените порт прослушивания Aether в настройках или порты команды</string>
-    <string name="aether_secondary_port_in_use">Порт %1$d — на три выше порта прослушивания Aether, Xray открывает его, чтобы ядро Aether выходило через него наружу, — занят другим приложением; измените порт прослушивания Aether в настройках</string>
+    <string name="aether_secondary_port_in_use">Порт %1$d, на три выше порта прослушивания Aether, Xray открывает его, чтобы ядро Aether выходило через него наружу,, занят другим приложением; измените порт прослушивания Aether в настройках</string>
     <string name="aether_listen_port_invalid">Команда Aether велит ядру слушать %1$d, но это не порт (от 1 до 65535); измените порты команды</string>
     <string name="aether_listen_address_invalid">Команда Aether даёт %1$s адрес, который ядро не принимает; укажите после него IP-адрес и порт, например 127.0.0.1:20808</string>
     <string name="aether_listen_address_unreachable">Команда Aether даёт %1$s адрес, к которому приложение не подключается: приложение подключается к ядру через 127.0.0.1, поэтому укажите после него 127.0.0.1 (или 0.0.0.0 для всех адресов) и порт</string>
-    <string name="aether_listen_port_shared">Команда Aether велит ядру слушать %1$d двумя своими слушателями (слушатель, которого команда не указывает, всё равно слушает: тот, к которому подключается приложение, — порт прослушивания Aether, остальные — порт ядра по умолчанию: 1819, 1820 или 1821); дайте каждому слушателю свой порт</string>
+    <string name="aether_listen_port_shared">Команда Aether велит ядру слушать %1$d двумя своими слушателями (слушатель, которого команда не указывает, всё равно слушает: тот, к которому подключается приложение,, порт прослушивания Aether, остальные, порт ядра по умолчанию: 1819, 1820 или 1821); дайте каждому слушателю свой порт</string>
     <string name="aether_lab_psiphon">Psiphon</string>
     <string name="aether_lab_psiphon_mode">Подключение Psiphon</string>
     <string name="aether_lab_psiphon_cdn_ips">IP-адреса CDN</string>
     <string name="aether_lab_psiphon_cdn_sni">Имена серверов CDN (SNI)</string>
-    <string name="aether_hint_psiphon_list">Через запятую; пусто — встроенный список</string>
+    <string name="aether_hint_psiphon_list">Через запятую; пусто, встроенный список</string>
     <string name="aether_lab_psiphon_region">Страна выхода</string>
     <string name="aether_psiphon_region_any">Любая страна</string>
     <string name="aether_lab_psiphon_bundled_list">Начинать со встроенного списка серверов</string>
@@ -746,7 +748,7 @@
     <string name="aether_keys_lab_api_host">Хост API</string>
     <string name="aether_keys_hint_enroll_address">Оставьте пустым, чтобы использовать адрес имени сервера API</string>
     <string name="aether_keys_hint_api_sni">Оставьте пустым, чтобы использовать хост API</string>
-    <string name="aether_keys_hint_api_host">Оставьте пустым, чтобы использовать api.devices.cloudflare.com, а если он не отвечает и имя сервера тоже пустое — api.cloudflareclient.com. Cloudflare отклоняет имя сервера, отличное от хоста</string>
+    <string name="aether_keys_hint_api_host">Оставьте пустым, чтобы использовать api.devices.cloudflare.com, а если он не отвечает и имя сервера тоже пустое, api.cloudflareclient.com. Cloudflare отклоняет имя сервера, отличное от хоста</string>
     <string name="aether_keys_invalid_api_sni">Имя сервера API должно быть доменным именем, например api.devices.cloudflare.com</string>
     <string name="aether_keys_invalid_api_host">Хост API должен быть доменным именем, например api.devices.cloudflare.com</string>
     <string name="aether_keys_invalid_command">Команда должна регистрировать ключи: --register, а за ним all, wg, masque, mim, gool-classic (WARP-in-WARP) или gool (WireGuard over MASQUE)</string>
@@ -756,7 +758,7 @@
     <string name="aether_action_save_anyway">Всё равно сохранить</string>
     <string name="aether_action_scan_anyway">Всё равно сканировать</string>
     <string name="aether_chain_one_profile">В цепочке прокси может быть только один профиль Aether</string>
-    <string name="aether_exit_node_name_taken">Здесь маршрутизация использует профиль с именем exit-node, а exit-node — это имя исходящего подключения, через которое ядро Aether выходит наружу; переименуйте этот профиль</string>
+    <string name="aether_exit_node_name_taken">Здесь маршрутизация использует профиль с именем exit-node, а exit-node, это имя исходящего подключения, через которое ядро Aether выходит наружу; переименуйте этот профиль</string>
     <string name="aether_chain_hop_missing">Не удалось построить звено, через которое профиль Aether в этой цепочке прокси выходит наружу, и ядро Aether вышло бы в интернет без него</string>
     <string name="config_main_outbound_missing">Не удалось построить выбранный профиль, и весь трафик вышел бы в интернет напрямую без него; проверьте его настройки</string>
     <string name="config_routing_target_unbuilt">Не удалось построить профиль «%1$s», на который правило маршрутизации отправляет трафик; исправьте его или отключите правила, которые его используют</string>
@@ -764,11 +766,8 @@
     <string name="aether_config_single_profile">Конфигурация может использовать только один профиль Aether</string>
     <string name="aether_config_two_exits">Одному ядру Aether пришлось бы выходить наружу двумя путями: один и тот же туннель используется и сам по себе, и за звеном цепочки прокси, или за двумя разными звеньями, или с двумя разными настройками exit-node</string>
     <string name="aether_custom_no_outbound">Ни один исходящий SOCKS конфигурации не подключается к %1$s:%2$d, где слушает команда Aether</string>
-    <string name="aether_custom_exit_node_selected">Балансировщик или обсерватория этой конфигурации выбирает исходящие подключения, чьи теги начинаются с %1$s, а значит и exit-node — исходящее подключение, через которое ядро Aether выходит наружу; измените этот селектор</string>
+    <string name="aether_custom_exit_node_selected">Балансировщик или обсерватория этой конфигурации выбирает исходящие подключения, чьи теги начинаются с %1$s, а значит и exit-node, исходящее подключение, через которое ядро Aether выходит наружу; измените этот селектор</string>
     <string name="aether_custom_invalid_command">aetherCommand должен быть командной строкой ядра Aether в виде текста, с адресом прослушивания после --bind: %1$s</string>
-    <string name="title_bundled_cores">Bundled cores &amp; licenses</string>
-    <string name="summary_bundled_cores">This app bundles open-source cores under these licenses.</string>
-    <string name="desc_bundled_core_license">Bundled open-source core</string>
     <string-array name="aether_scan_entries">
         <item>Турбо</item>
         <item>Сбалансированный</item>
@@ -839,14 +838,14 @@
     <!-- Cypher home screen -->
     <string name="cypher_connected">Подключено</string>
     <string name="cypher_retry">Повторить</string>
-    <string name="cypher_exit_ip_failed">Не удалось проверить соединение — трафик через туннель не пошёл.</string>
-    <string name="cypher_home_subtitle">Бесплатный VPN — подключение одним касанием</string>
+    <string name="cypher_exit_ip_failed">Не удалось проверить соединение, трафик через туннель не пошёл.</string>
+    <string name="cypher_home_subtitle">Бесплатный VPN, подключение одним касанием</string>
     <string name="cypher_connect">Подключиться</string>
     <string name="cypher_disconnect">Отключиться</string>
     <string name="cypher_connecting">Подключение…</string>
     <string name="cypher_preparing">Подготовка…</string>
     <string name="cypher_fetching_keys">Получение ключей WARP…</string>
-    <string name="cypher_prepare_failed">Подготовка не удалась — повторите</string>
+    <string name="cypher_prepare_failed">Подготовка не удалась, повторите</string>
     <string name="cypher_label_exit_ip">Выходной IP</string>
     <string name="cypher_label_sni">SNI</string>
     <string name="cypher_label_protocol">Протокол</string>
@@ -876,7 +875,7 @@
     <string name="cypher_log_tor">Tor: %1$s</string>
     <string name="cypher_kill_switch">Kill switch</string>
     <string name="cypher_kill_switch_hint">Когда включён, оборванный туннель блокирует интернет вместо прямого трафика</string>
-    <string name="cypher_kill_switch_blocked">Kill switch активен — интернет заблокирован</string>
+    <string name="cypher_kill_switch_blocked">Kill switch активен, интернет заблокирован</string>
     <string name="cypher_kill_switch_blocked_hint">Туннель оборвался. Нажмите кнопку для переподключения или выключите kill switch</string>
     <string name="cypher_log_kill_switch">Kill switch: %1$s</string>
     <string name="cypher_log_kill_switch_blocked">Kill switch: туннель оборвался, трафик остаётся заблокирован</string>
@@ -887,15 +886,15 @@
     <string name="cypher_advanced">Расширенные настройки</string>
     <string name="cypher_tap_to_connect">Нажмите для подключения</string>
     <string name="cypher_logs">Журнал</string>
-    <string name="cypher_logs_empty">Записей пока нет. Подключитесь один раз — шаги подключения запишутся здесь.</string>
+    <string name="cypher_logs_empty">Записей пока нет. Подключитесь один раз, шаги подключения запишутся здесь.</string>
     <string name="cypher_logs_cleared">Журнал очищен</string>
-    <string name="cypher_log_app_entry">Вход в приложение — настройка начата</string>
+    <string name="cypher_log_app_entry">Вход в приложение, настройка начата</string>
     <string name="cypher_log_keys_present">Ключи WARP уже зарегистрированы</string>
     <string name="cypher_log_keys_fetching">Получение ключей WARP…</string>
     <string name="cypher_log_keys_done">Ключи WARP получены</string>
     <string name="cypher_log_keys_failed">Не удалось получить ключи WARP</string>
     <string name="cypher_log_warp_line">WARP: %1$s</string>
-    <string name="cypher_log_profile_built">Профиль создан — кандидаты SNI начинаются с %1$s</string>
+    <string name="cypher_log_profile_built">Профиль создан, кандидаты SNI начинаются с %1$s</string>
     <string name="cypher_log_ready">Настройка завершена</string>
     <string name="cypher_log_prepare_failed">Настройка не удалась: %1$s</string>
     <string name="cypher_log_connect_tap">Нажато подключение</string>
@@ -903,13 +902,13 @@
     <string name="cypher_log_psiphon">Пост-Psiphon: %1$s</string>
     <string name="cypher_log_on">вкл</string>
     <string name="cypher_log_off">выкл</string>
-    <string name="cypher_log_connect_start">Начало подключения — %1$s, кандидаты SNI начинаются с %2$s, Psiphon: %3$s</string>
-    <string name="cypher_log_tunnel_listening">Туннель поднят — проверка реального трафика…</string>
-    <string name="cypher_log_exit_ip_endpoint">Проверка выходного IP — %1$s: %2$s</string>
-    <string name="cypher_log_exit_ip_ok">Выходной IP: %1$s — соединение подтверждено</string>
-    <string name="cypher_log_exit_ip_failed">Проверка выходного IP не удалась — служба остановлена</string>
+    <string name="cypher_log_connect_start">Начало подключения, %1$s, кандидаты SNI начинаются с %2$s, Psiphon: %3$s</string>
+    <string name="cypher_log_tunnel_listening">Туннель поднят, проверка реального трафика…</string>
+    <string name="cypher_log_exit_ip_endpoint">Проверка выходного IP, %1$s: %2$s</string>
+    <string name="cypher_log_exit_ip_ok">Выходной IP: %1$s, соединение подтверждено</string>
+    <string name="cypher_log_exit_ip_failed">Проверка выходного IP не удалась, служба остановлена</string>
     <string name="cypher_log_aether_line">Ядро: %1$s</string>
-    <string name="cypher_log_connect_retry">Попытка %1$d из %2$d — проверка трафика не удалась, повторное сканирование с %3$s, кандидаты SNI начинаются с %4$s</string>
+    <string name="cypher_log_connect_retry">Попытка %1$d из %2$d, проверка трафика не удалась, повторное сканирование с %3$s, кандидаты SNI начинаются с %4$s</string>
     <string name="cypher_connecting_attempt">Подключение… попытка %1$d из %2$d</string>
     <string name="cypher_log_core_exited">Ядро подключения завершилось: %1$s</string>
     <string name="cypher_log_warmup_abandoned">Прогрев туннеля отменён</string>
@@ -922,12 +921,12 @@
     <string name="cypher_update_retry">Проверить снова</string>
     <string name="cypher_owner_configs">Серверы</string>
     <string name="cypher_owner_configs_loading">Загрузка серверов…</string>
-    <string name="cypher_owner_configs_empty">Дополнительных серверов пока нет — ваш сервер Cypher WARP.</string>
+    <string name="cypher_owner_configs_empty">Дополнительных серверов пока нет, ваш сервер Cypher WARP.</string>
     <string name="cypher_warp_name">Cypher WARP</string>
     <string name="cypher_settings_connection">Подключение</string>
     <string name="cypher_settings_appearance">Внешний вид</string>
     <string name="cypher_settings_about">О программе</string>
-    <string name="cypher_settings_managed_note">Серверы, протокол и маршрутизация управляются Cypher — настраивать нечего.</string>
+    <string name="cypher_settings_managed_note">Серверы, протокол и маршрутизация управляются Cypher, настраивать нечего.</string>
     <string name="cypher_log_shared_configs_empty">Конфигурации владельца не опубликованы</string>
     <string name="cypher_log_shared_configs_count">Загружено конфигураций владельца: %1$s</string>
     <string name="cypher_log_shared_configs_failed">Не удалось загрузить конфигурации владельца: %1$s</string>
@@ -936,8 +935,8 @@
     <string name="cypher_refresh_servers">Обновить серверы</string>
     <string name="cypher_refresh_updated">Серверы обновлены</string>
     <string name="cypher_refresh_current">Серверы уже актуальны</string>
-    <string name="cypher_refresh_failed">Обновление не удалось — показан прежний список</string>
-    <string name="cypher_per_app_summary_off">Выкл — все приложения используют VPN</string>
+    <string name="cypher_refresh_failed">Обновление не удалось, показан прежний список</string>
+    <string name="cypher_per_app_summary_off">Выкл, все приложения используют VPN</string>
     <string name="cypher_per_app_summary_allow">%1$d приложений используют VPN, остальные напрямую</string>
     <string name="cypher_per_app_summary_bypass">%1$d приложений обходят VPN, остальные используют его</string>
     <string name="cypher_per_app_hint">Выберите, какие приложения идут через VPN</string>
@@ -948,7 +947,7 @@
     <string name="cypher_per_app_loading">Загрузка приложений…</string>
     <string name="cypher_sni_choice">Выбор SNI</string>
     <string name="cypher_sni_auto">Авто</string>
-    <string name="cypher_sni_auto_summary">Авто — %1$s</string>
+    <string name="cypher_sni_auto_summary">Авто, %1$s</string>
     <string name="cypher_sni_hint">Первое имя SNI для следующего подключения; ядро может поднять запомненное рабочее имя</string>
     <string name="cypher_sni_ping_label">Пинг до хоста SNI</string>
     <string name="cypher_sni_ping_failed">Ошибка</string>
@@ -972,4 +971,50 @@
     <string name="cypher_connect_failed_guidance">Подключение не удалось. Измените SNI или страну выхода и попробуйте снова.</string>
     <string name="cypher_change_sni">Изменить SNI</string>
     <string name="cypher_change_exit_country">Изменить страну выхода</string>
+    <string name="cypher_mode_aether">Aether</string>
+    <string name="cypher_mode_hint_aether">Встроенный WARP · страна выхода и SNI</string>
+    <string name="cypher_mode_hint_servers">Серверы владельца · выберите ниже</string>
+    <string name="cypher_select_server_first">Сначала выберите сервер</string>
+    <string name="cypher_connect_failed_guidance_servers">Не удалось подключиться. Выберите другой сервер или обновите список и попробуйте снова.</string>
+    <string name="cypher_change_server">Сменить сервер</string>
+    <string name="cypher_settings_mode">Активный режим</string>
+    <string name="cypher_selected_server">Выбранный сервер</string>
+    <string name="cypher_no_server_selected">Сервер ещё не выбран</string>
+    <string name="cypher_user_exit">Выходной конфиг</string>
+    <string name="cypher_user_exit_hint">Ваш собственный конфиг как финальный выход, после Aether или сервера. Хранится только на этом устройстве.</string>
+    <string name="cypher_user_exit_none">Конфиг не сохранён, нажмите, чтобы вставить</string>
+    <string name="cypher_user_exit_paste_title">Вставьте выходной конфиг</string>
+    <string name="cypher_user_exit_paste_hint">Одна ссылка v2ray (vless, vmess, trojan, shadowsocks, socks, hysteria2, wireguard). Она остаётся на этом устройстве и никогда не отправляется нам.</string>
+    <string name="cypher_user_exit_save">Сохранить и включить</string>
+    <string name="cypher_user_exit_replace">Заменить</string>
+    <string name="cypher_user_exit_remove">Удалить</string>
+    <string name="cypher_user_exit_invalid">Это недействительный конфиг. Проверьте ссылку и попробуйте снова.</string>
+    <string name="cypher_user_exit_warning">Страной выхода станет та, где выходит ваш конфиг. Реальный выход проверяется и показывается после подключения. Psiphon и Tor выключатся, работает только один выходной слой.</string>
+    <string name="cypher_connect_failed_guidance_exit">Не удалось подключиться. Ваш выходной конфиг может быть недоступен, замените или выключите его и попробуйте снова.</string>
+    <string name="cypher_server_auto">Автоподключение</string>
+    <string name="cypher_server_auto_hint">Выбирает доступный сервер с наименьшим реальным пингом; при сбое переходит к следующему и сообщает об этом.</string>
+    <string name="cypher_ping_test">Тест пинга</string>
+    <string name="cypher_ping_testing">Измерение пинга…</string>
+    <string name="cypher_ping_no_response">Нет ответа</string>
+    <string name="cypher_auto_failover">Сервер не ответил, пробуем %1$s</string>
+    <string name="cypher_auto_best">Лучший сервер: %1$s</string>
+    <string name="cypher_connect_auto">Автоматически</string>
+    <string name="cypher_connect_manual">Вручную</string>
+    <string name="cypher_connect_auto_hint">Сначала пробует первый путь, при неудаче второй.</string>
+    <string name="cypher_connect_manual_hint">Подключается только через выбранный вами путь.</string>
+    <string name="cypher_auto_priority">Сначала пробовать</string>
+    <string name="cypher_priority_aether_first">Сначала Aether</string>
+    <string name="cypher_priority_servers_first">Сначала присланные серверы</string>
+    <string name="cypher_trying_aether">Пробуем Aether…</string>
+    <string name="cypher_trying_servers">Пробуем присланные серверы…</string>
+    <string name="cypher_connected_via_aether">Подключено через Aether</string>
+    <string name="cypher_connected_via_servers">Подключено через присланные серверы</string>
+    <string name="cypher_auto_fallback_aether">Присланные серверы не сработали. Пробуем Aether…</string>
+    <string name="cypher_auto_fallback_servers">Aether не сработал. Пробуем присланные серверы…</string>
+    <string name="cypher_auto_both_failed">Оба пути не сработали</string>
+    <string name="cypher_auto_both_failed_guidance">Не сработали ни Aether, ни присланные серверы. Проверьте интернет, смените SNI или страну выхода, обновите список серверов и попробуйте снова.</string>
+    <string name="cypher_theme_auto">Авто</string>
+    <string name="cypher_theme_day">День</string>
+    <string name="cypher_theme_night">Ночь</string>
+    <string name="cypher_theme_cycle">Тема: %1$s. Нажмите, чтобы изменить.</string>
 </resources>

@@ -331,9 +331,11 @@
     <string name="title_privacy_policy">سياسة الخصوصية</string>
     <string name="title_qr_code">رمز QR</string>
     <string name="title_about">حول التطبيق</string>
+    <string name="title_telegram_channel">قناة تيليجرام</string>
+    <string name="summary_telegram_channel">@cyphervpnss</string>
+    <string name="title_github_repo">مستودع GitHub</string>
+    <string name="summary_github_repo">github.com/hajtokkyo/cyphervpn</string>
     <string name="title_source_code">الكود المصدري</string>
-    <string name="title_oss_license">تراخيص المصادر المفتوحة</string>
-    <string name="title_translators">المترجمون</string>
     <string name="title_tg_channel">قناة Telegram</string>
     <string name="title_donate">تبرع</string>
 
@@ -448,7 +450,7 @@
     <string name="routing_settings_locked">مقفلة؛ احتفظ بهذه القاعدة عند استيراد الإعدادات المسبقة</string>
     <string name="routing_settings_domain" translatable="false">domain</string>
     <string name="routing_settings_ip" translatable="false">ip</string>
-    <string name="routing_settings_process">process (اسم الحزمة — مدعوم فقط عند استخدام Xray TUN وتمكين routeOnly وعلى Android 10+)</string>
+    <string name="routing_settings_process">process (اسم الحزمة, مدعوم فقط عند استخدام Xray TUN وتمكين routeOnly وعلى Android 10+)</string>
     <string name="routing_settings_process_select">اختيار اسم الحزمة</string>
     <string name="routing_settings_port" translatable="false">port</string>
     <string name="routing_settings_protocol" translatable="false">protocol</string>
@@ -770,9 +772,6 @@
     <string name="aether_custom_no_outbound">لا يتصل أي مخرج SOCKS في الإعدادات بالعنوان %1$s:%2$d، حيث يستمع أمر Aether</string>
     <string name="aether_custom_exit_node_selected">يختار موازن أو مرصد في هذا الإعداد المنافذ الصادرة التي تبدأ وسومها بـ %1$s، وهذا يشمل exit-node، المنفذ الصادر الذي تتصل عبره نواة Aether بالخارج؛ غيّر ذلك المحدِّد</string>
     <string name="aether_custom_invalid_command">يجب أن يكون aetherCommand سطر أوامر نواة Aether كنص، مع عنوان الاستماع بعد --bind: %1$s</string>
-    <string name="title_bundled_cores">Bundled cores &amp; licenses</string>
-    <string name="summary_bundled_cores">This app bundles open-source cores under these licenses.</string>
-    <string name="desc_bundled_core_license">Bundled open-source core</string>
     <string-array name="aether_scan_entries">
         <item>توربو</item>
         <item>متوازن</item>
@@ -843,14 +842,14 @@
     <!-- Cypher home screen -->
     <string name="cypher_connected">متصل</string>
     <string name="cypher_retry">حاول مجدداً</string>
-    <string name="cypher_exit_ip_failed">تعذّر التحقق من الاتصال — لم يمر أي ترافيك عبر النفق.</string>
-    <string name="cypher_home_subtitle">VPN مجاني — اتصال بنقرة واحدة</string>
+    <string name="cypher_exit_ip_failed">تعذّر التحقق من الاتصال, لم يمر أي ترافيك عبر النفق.</string>
+    <string name="cypher_home_subtitle">VPN مجاني, اتصال بنقرة واحدة</string>
     <string name="cypher_connect">اتصال</string>
     <string name="cypher_disconnect">قطع الاتصال</string>
     <string name="cypher_connecting">جارٍ الاتصال…</string>
     <string name="cypher_preparing">جارٍ التحضير…</string>
     <string name="cypher_fetching_keys">جارٍ جلب مفاتيح WARP…</string>
-    <string name="cypher_prepare_failed">فشل التحضير — حاول مجدداً</string>
+    <string name="cypher_prepare_failed">فشل التحضير, حاول مجدداً</string>
     <string name="cypher_label_exit_ip">IP الخروج</string>
     <string name="cypher_label_sni">SNI</string>
     <string name="cypher_label_protocol">البروتوكول</string>
@@ -880,7 +879,7 @@
     <string name="cypher_log_tor">Tor: %1$s</string>
     <string name="cypher_kill_switch">Kill switch</string>
     <string name="cypher_kill_switch_hint">عند التشغيل، انقطاع النفق يحجب الإنترنت بدلاً من مرور الترافيك مباشرة</string>
-    <string name="cypher_kill_switch_blocked">Kill switch مفعّل — الإنترنت محجوب</string>
+    <string name="cypher_kill_switch_blocked">Kill switch مفعّل, الإنترنت محجوب</string>
     <string name="cypher_kill_switch_blocked_hint">انقطع النفق. انقر الزر لإعادة الاتصال، أو أوقف kill switch لاستعادة الإنترنت</string>
     <string name="cypher_log_kill_switch">Kill switch: %1$s</string>
     <string name="cypher_log_kill_switch_blocked">Kill switch: انقطع النفق، يبقى الترافيك محجوباً</string>
@@ -893,13 +892,13 @@
     <string name="cypher_logs">السجلات</string>
     <string name="cypher_logs_empty">لا سجلات بعد. اتصل مرة واحدة وستُسجّل خطوات الاتصال هنا.</string>
     <string name="cypher_logs_cleared">تم مسح السجلات</string>
-    <string name="cypher_log_app_entry">دخول التطبيق — بدء الإعداد</string>
+    <string name="cypher_log_app_entry">دخول التطبيق, بدء الإعداد</string>
     <string name="cypher_log_keys_present">مفاتيح WARP مسجلة مسبقاً</string>
     <string name="cypher_log_keys_fetching">جارٍ جلب مفاتيح WARP…</string>
     <string name="cypher_log_keys_done">تم جلب مفاتيح WARP</string>
     <string name="cypher_log_keys_failed">فشل جلب مفاتيح WARP</string>
     <string name="cypher_log_warp_line">WARP: %1$s</string>
-    <string name="cypher_log_profile_built">تم بناء الملف — مرشحات SNI لهذه الجلسة تبدأ بـ %1$s</string>
+    <string name="cypher_log_profile_built">تم بناء الملف, مرشحات SNI لهذه الجلسة تبدأ بـ %1$s</string>
     <string name="cypher_log_ready">اكتمل الإعداد</string>
     <string name="cypher_log_prepare_failed">فشل الإعداد: %1$s</string>
     <string name="cypher_log_connect_tap">تم النقر على الاتصال</string>
@@ -907,13 +906,13 @@
     <string name="cypher_log_psiphon">Psiphon اللاحق: %1$s</string>
     <string name="cypher_log_on">تشغيل</string>
     <string name="cypher_log_off">إيقاف</string>
-    <string name="cypher_log_connect_start">بدء الاتصال — %1$s، مرشحات SNI تبدأ بـ %2$s، Psiphon: %3$s</string>
-    <string name="cypher_log_tunnel_listening">النفق قائم — جارٍ التحقق من الترافيك الحقيقي…</string>
-    <string name="cypher_log_exit_ip_endpoint">فحص IP الخروج — %1$s: %2$s</string>
-    <string name="cypher_log_exit_ip_ok">IP الخروج: %1$s — تم التحقق من الاتصال</string>
-    <string name="cypher_log_exit_ip_failed">فشل فحص IP الخروج — توقفت الخدمة</string>
+    <string name="cypher_log_connect_start">بدء الاتصال, %1$s، مرشحات SNI تبدأ بـ %2$s، Psiphon: %3$s</string>
+    <string name="cypher_log_tunnel_listening">النفق قائم, جارٍ التحقق من الترافيك الحقيقي…</string>
+    <string name="cypher_log_exit_ip_endpoint">فحص IP الخروج, %1$s: %2$s</string>
+    <string name="cypher_log_exit_ip_ok">IP الخروج: %1$s, تم التحقق من الاتصال</string>
+    <string name="cypher_log_exit_ip_failed">فشل فحص IP الخروج, توقفت الخدمة</string>
     <string name="cypher_log_aether_line">النواة: %1$s</string>
-    <string name="cypher_log_connect_retry">المحاولة %1$d من %2$d — فشل فحص الترافيك، إعادة مسح بـ %3$s، مرشحات SNI تبدأ بـ %4$s</string>
+    <string name="cypher_log_connect_retry">المحاولة %1$d من %2$d, فشل فحص الترافيك، إعادة مسح بـ %3$s، مرشحات SNI تبدأ بـ %4$s</string>
     <string name="cypher_connecting_attempt">جارٍ الاتصال… المحاولة %1$d من %2$d</string>
     <string name="cypher_log_core_exited">خرجت نواة الاتصال: %1$s</string>
     <string name="cypher_log_warmup_abandoned">تم التخلي عن إحماء النفق</string>
@@ -926,12 +925,12 @@
     <string name="cypher_update_retry">تحقق مجدداً</string>
     <string name="cypher_owner_configs">الخوادم</string>
     <string name="cypher_owner_configs_loading">جارٍ تحميل الخوادم…</string>
-    <string name="cypher_owner_configs_empty">لا خوادم إضافية بعد — Cypher WARP هو خادمك.</string>
+    <string name="cypher_owner_configs_empty">لا خوادم إضافية بعد, Cypher WARP هو خادمك.</string>
     <string name="cypher_warp_name">Cypher WARP</string>
     <string name="cypher_settings_connection">الاتصال</string>
     <string name="cypher_settings_appearance">المظهر</string>
     <string name="cypher_settings_about">حول</string>
-    <string name="cypher_settings_managed_note">الخوادم والبروتوكول والتوجيه يديرها Cypher — لا شيء للإعداد هنا.</string>
+    <string name="cypher_settings_managed_note">الخوادم والبروتوكول والتوجيه يديرها Cypher, لا شيء للإعداد هنا.</string>
     <string name="cypher_log_shared_configs_empty">لم تُنشر إعدادات مالك</string>
     <string name="cypher_log_shared_configs_count">تم تحميل إعدادات المالك: %1$s</string>
     <string name="cypher_log_shared_configs_failed">فشل تحميل إعدادات المالك: %1$s</string>
@@ -940,8 +939,8 @@
     <string name="cypher_refresh_servers">تحديث الخوادم</string>
     <string name="cypher_refresh_updated">تم تحديث الخوادم</string>
     <string name="cypher_refresh_current">الخوادم محدثة مسبقاً</string>
-    <string name="cypher_refresh_failed">فشل التحديث — عرض القائمة السابقة</string>
-    <string name="cypher_per_app_summary_off">إيقاف — كل التطبيقات تستخدم VPN</string>
+    <string name="cypher_refresh_failed">فشل التحديث, عرض القائمة السابقة</string>
+    <string name="cypher_per_app_summary_off">إيقاف, كل التطبيقات تستخدم VPN</string>
     <string name="cypher_per_app_summary_allow">%1$d تطبيقات تستخدم VPN، والبقية تتصل مباشرة</string>
     <string name="cypher_per_app_summary_bypass">%1$d تطبيقات تتجاوز VPN، والبقية تستخدمه</string>
     <string name="cypher_per_app_hint">اختر التطبيقات التي تمر عبر VPN</string>
@@ -952,7 +951,7 @@
     <string name="cypher_per_app_loading">جارٍ تحميل التطبيقات…</string>
     <string name="cypher_sni_choice">اختيار SNI</string>
     <string name="cypher_sni_auto">تلقائي</string>
-    <string name="cypher_sni_auto_summary">تلقائي — %1$s</string>
+    <string name="cypher_sni_auto_summary">تلقائي, %1$s</string>
     <string name="cypher_sni_hint">أول اسم SNI للاتصال التالي؛ قد ترقّي النواة اسماً عاملاً محفوظاً</string>
     <string name="cypher_sni_ping_label">البينغ إلى مضيف SNI</string>
     <string name="cypher_sni_ping_failed">فشل</string>
@@ -976,4 +975,50 @@
     <string name="cypher_connect_failed_guidance">فشل الاتصال. غيّر SNI أو دولة الخروج وحاول مجدداً.</string>
     <string name="cypher_change_sni">تغيير SNI</string>
     <string name="cypher_change_exit_country">تغيير دولة الخروج</string>
+    <string name="cypher_mode_aether">Aether</string>
+    <string name="cypher_mode_hint_aether">WARP المدمج · بلد الخروج و SNI</string>
+    <string name="cypher_mode_hint_servers">خوادم المالك · اختر واحدًا أدناه</string>
+    <string name="cypher_select_server_first">اختر خادمًا أولًا</string>
+    <string name="cypher_connect_failed_guidance_servers">فشل الاتصال. اختر خادمًا آخر أو حدّث القائمة وحاول مجددًا.</string>
+    <string name="cypher_change_server">تغيير الخادم</string>
+    <string name="cypher_settings_mode">الوضع النشط</string>
+    <string name="cypher_selected_server">الخادم المحدد</string>
+    <string name="cypher_no_server_selected">لم يتم اختيار خادم بعد</string>
+    <string name="cypher_user_exit">إعداد الخروج</string>
+    <string name="cypher_user_exit_hint">إعدادك الخاص كمخرج نهائي، بعد Aether أو الخادم. يُحفظ على هذا الجهاز فقط.</string>
+    <string name="cypher_user_exit_none">لا يوجد إعداد محفوظ, اضغط للصق إعدادك</string>
+    <string name="cypher_user_exit_paste_title">الصق إعداد الخروج</string>
+    <string name="cypher_user_exit_paste_hint">رابط إعداد v2ray واحد (vless، vmess، trojan، shadowsocks، socks، hysteria2، wireguard). يبقى على هذا الجهاز ولا يُرسل إلينا أبدًا.</string>
+    <string name="cypher_user_exit_save">حفظ وتفعيل</string>
+    <string name="cypher_user_exit_replace">استبدال</string>
+    <string name="cypher_user_exit_remove">حذف</string>
+    <string name="cypher_user_exit_invalid">هذا الإعداد غير صالح. تحقق من الرابط وحاول مجددًا.</string>
+    <string name="cypher_user_exit_warning">سيصبح بلد خروجك حيث يخرج إعدادك. يتم التحقق من الخروج الحقيقي وعرضه بعد الاتصال. سيتوقف Psiphon وTor, تعمل طبقة خروج واحدة فقط في كل مرة.</string>
+    <string name="cypher_connect_failed_guidance_exit">فشل الاتصال. قد يكون إعداد الخروج متوقفًا, استبدله أو أوقفه وحاول مجددًا.</string>
+    <string name="cypher_server_auto">الاتصال التلقائي</string>
+    <string name="cypher_server_auto_hint">يختار الخادم المتاح ذا أقل بينغ حقيقي؛ وعند الفشل ينتقل إلى التالي ويُعلمك.</string>
+    <string name="cypher_ping_test">اختبار البينغ</string>
+    <string name="cypher_ping_testing">جارٍ قياس البينغ…</string>
+    <string name="cypher_ping_no_response">بدون رد</string>
+    <string name="cypher_auto_failover">فشل ذلك الخادم, نجرّب %1$s الآن</string>
+    <string name="cypher_auto_best">أفضل خادم: %1$s</string>
+    <string name="cypher_connect_auto">تلقائي</string>
+    <string name="cypher_connect_manual">يدوي</string>
+    <string name="cypher_connect_auto_hint">يجرّب المسار الأول، ثم الآخر إذا فشل.</string>
+    <string name="cypher_connect_manual_hint">يتصل فقط عبر المسار الذي تختاره.</string>
+    <string name="cypher_auto_priority">جرّب أولاً</string>
+    <string name="cypher_priority_aether_first">Aether أولاً</string>
+    <string name="cypher_priority_servers_first">الخوادم المرسلة أولاً</string>
+    <string name="cypher_trying_aether">جارٍ تجربة Aether…</string>
+    <string name="cypher_trying_servers">جارٍ تجربة الخوادم المرسلة…</string>
+    <string name="cypher_connected_via_aether">متصل عبر Aether</string>
+    <string name="cypher_connected_via_servers">متصل عبر الخوادم المرسلة</string>
+    <string name="cypher_auto_fallback_aether">فشلت الخوادم المرسلة. جارٍ تجربة Aether…</string>
+    <string name="cypher_auto_fallback_servers">فشل Aether. جارٍ تجربة الخوادم المرسلة…</string>
+    <string name="cypher_auto_both_failed">فشل المساران</string>
+    <string name="cypher_auto_both_failed_guidance">فشل Aether والخوادم المرسلة معاً. تحقق من الإنترنت، غيّر SNI أو دولة الخروج، حدّث قائمة الخوادم ثم حاول مجدداً.</string>
+    <string name="cypher_theme_auto">تلقائي</string>
+    <string name="cypher_theme_day">نهاري</string>
+    <string name="cypher_theme_night">ليلي</string>
+    <string name="cypher_theme_cycle">المظهر: %1$s. انقر للتغيير.</string>
 </resources>

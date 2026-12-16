@@ -1,7 +1,6 @@
 package com.v2ray.ang.ui.mobile.main.component
 
 import android.provider.Settings
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -19,39 +18,34 @@ import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PointMode
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.v2ray.ang.core.CypherTrafficAccumulator
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Cypher: the Earth globe + speedometer ring (concepts 6+7).
+ * Cypher: the Earth globe, the home screen's one focal point.
  * Dotted continents from [CypherEarthData] on an orthographic sphere,
- * drawn as a handful of batched point clouds bucketed by depth and
- * colour — no 3D, no blur layers (fake glow = low-alpha strokes),
- * ~30fps cap, so weak phones stay smooth. Static when idle or when
- * the system animator scale is 0 (reduced motion); it only turns
- * while connecting/connected. The ring arc is the smoothed real
- * throughput on a log scale — never a decoration pretending to move.
+ * drawn as batched point clouds bucketed by depth, about 30fps, so
+ * weak phones stay smooth. Static when idle or when the system
+ * animator scale is 0 (reduced motion); it only turns while
+ * connecting or connected. No gauge ring and no glow: real speed and
+ * ping live in the stats card under it.
  *
  * Colour honesty: continents turn green only once connected, and the
- * verified exit country turns blue (area dots plus a marker halo)
- * only while connected with a known [verifiedExitCountry]. Idle,
- * connecting and failed keep magenta continents and claim no country.
- * On connect the globe first turns the verified country into view,
- * then resumes its slow rotation.
+ * verified exit country turns blue (area dots plus a marker) only
+ * while connected with a known [verifiedExitCountry]. Idle,
+ * connecting and failed keep the active path colour and claim no
+ * country. On connect the globe first turns the verified country
+ * into view, then resumes its slow rotation.
  */
-private val EarthGreen = Color(0xFF00E676)
-private val ExitBlue = Color(0xFF2E9BFF)
-private val OceanFill = Color(0xFF04121F)
 
 /** Reused per-frame point buckets, so drawing allocates almost nothing. */
 private class EarthBuckets {
@@ -79,11 +73,13 @@ fun CypherGlobe(
     connecting: Boolean,
     failed: Boolean,
     enabled: Boolean,
-    throughputBps: Long,
     verifiedExitCountry: String? = null,
+    /** Active path colour (blue Aether / pink servers); connected keeps its verified colours. */
+    modeColor: Color = colors.modeAether,
+    /** Diameter, chosen by the caller from the available portrait width. */
+    globeSize: Dp = 240.dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    centerContent: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
     val reducedMotion = remember(context) {
@@ -135,25 +131,18 @@ fun CypherGlobe(
             }
         }
     }
-    val ring by animateFloatAsState(
-        targetValue = if (connected) {
-            CypherTrafficAccumulator.ringFraction(throughputBps)
-        } else {
-            0f
-        },
-        label = "speedRing",
-    )
     val mainColor = when {
-        connected -> colors.neonCyan
-        connecting || failed -> colors.neonMagenta
-        else -> colors.neonMagenta.copy(alpha = 0.75f)
+        failed -> colors.danger
+        connecting -> modeColor
+        else -> modeColor.copy(alpha = 0.8f)
     }
-    val continentColor = if (connected) EarthGreen else mainColor
+    val continentColor = if (connected) colors.verified else mainColor
+    val exitColor = colors.modeAether
     val buckets = remember { EarthBuckets() }
 
     Box(
         modifier = modifier
-            .size(264.dp)
+            .size(globeSize)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -166,15 +155,13 @@ fun CypherGlobe(
         Canvas(modifier = Modifier.fillMaxSize()) {
             val cx = size.width / 2f
             val cy = size.height / 2f
-            val globeR = size.minDimension * 0.36f
-            val ringR = size.minDimension * 0.47f
+            val globeR = size.minDimension * 0.48f
             val dot = globeR * 0.027f
 
-            // Fake glow, ocean fill and rim: flat circles, no blur layer.
-            drawCircle(mainColor.copy(alpha = 0.08f), globeR * 1.18f, center)
-            drawCircle(OceanFill, globeR, center)
+            // Plain disc on the card surface with a quiet rim.
+            drawCircle(colors.card, globeR, center)
             drawCircle(
-                continentColor.copy(alpha = 0.4f),
+                colors.cardBorder,
                 globeR,
                 center,
                 style = Stroke(1.5f),
@@ -233,7 +220,7 @@ fun CypherGlobe(
             if (buckets.highlightBack.isNotEmpty()) {
                 drawPoints(
                     buckets.highlightBack, PointMode.Points,
-                    ExitBlue.copy(alpha = 0.1f), dot * 0.8f, StrokeCap.Round,
+                    exitColor.copy(alpha = 0.1f), dot * 0.8f, StrokeCap.Round,
                 )
             }
             for (bucket in buckets.graticuleFront.indices) {
@@ -258,7 +245,7 @@ fun CypherGlobe(
             for (bucket in buckets.highlightFront.indices) {
                 drawPoints(
                     buckets.highlightFront[bucket], PointMode.Points,
-                    ExitBlue.copy(alpha = 0.65f + 0.15f * bucket),
+                    exitColor.copy(alpha = 0.65f + 0.15f * bucket),
                     dot * 1.35f, StrokeCap.Round,
                 )
             }
@@ -272,49 +259,18 @@ fun CypherGlobe(
                 val z = highlight.y * sinTilt + zSpin * cosTilt
                 if (z > 0.08f) {
                     val marker = Offset(cx + x * globeR, cy - y * globeR)
-                    drawCircle(ExitBlue.copy(alpha = 0.16f), globeR * 0.11f, marker)
+                    drawCircle(exitColor.copy(alpha = 0.16f), globeR * 0.11f, marker)
                     drawCircle(
-                        ExitBlue.copy(alpha = 0.85f),
+                        exitColor.copy(alpha = 0.85f),
                         globeR * 0.065f,
                         marker,
                         style = Stroke(2f),
                     )
-                    drawCircle(Color.White, globeR * 0.022f, marker)
-                    drawCircle(ExitBlue, globeR * 0.013f, marker)
+                    drawCircle(colors.card, globeR * 0.022f, marker)
+                    drawCircle(exitColor, globeR * 0.013f, marker)
                 }
             }
 
-            // Speedometer ring: track + real-throughput arc.
-            drawArc(
-                color = colors.cardBorder,
-                startAngle = 135f,
-                sweepAngle = 270f,
-                useCenter = false,
-                topLeft = Offset(cx - ringR, cy - ringR),
-                size = Size(ringR * 2, ringR * 2),
-                style = Stroke(width = 10f, cap = StrokeCap.Round),
-            )
-            if (ring > 0f || connecting) {
-                drawArc(
-                    color = mainColor.copy(alpha = 0.25f),
-                    startAngle = 135f,
-                    sweepAngle = 270f * if (connecting) 0.15f else ring,
-                    useCenter = false,
-                    topLeft = Offset(cx - ringR, cy - ringR),
-                    size = Size(ringR * 2, ringR * 2),
-                    style = Stroke(width = 18f, cap = StrokeCap.Round),
-                )
-                drawArc(
-                    color = mainColor,
-                    startAngle = 135f,
-                    sweepAngle = 270f * if (connecting) 0.15f else ring,
-                    useCenter = false,
-                    topLeft = Offset(cx - ringR, cy - ringR),
-                    size = Size(ringR * 2, ringR * 2),
-                    style = Stroke(width = 10f, cap = StrokeCap.Round),
-                )
-            }
         }
-        centerContent()
     }
 }
