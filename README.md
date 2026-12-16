@@ -1,0 +1,245 @@
+<p align="center"><img src="logo.png" width="160" alt="Cypher Vpn"></p>
+
+# Cypher Vpn — سایفر
+
+**فیلترشکن اندروید، رایگان و ساده: یک لمس تا اتصال.**
+
+سایفر برای شبکه‌هایی ساخته شده که دسترسی آزاد به اینترنت در آن‌ها محدود
+است. لازم نیست سرور وارد کنید، حساب بسازید یا با تنظیمات پیچیده درگیر
+شوید؛ برنامه را باز می‌کنید، دکمهٔ اتصال را می‌زنید و وصل می‌شوید.
+
+## دانلود
+
+آخرین نسخه همیشه در صفحهٔ
+[**Releases**](https://github.com/hajtokkyo/cyphervpn/releases/latest)
+قرار دارد. نسخهٔ فعلی **۱٫۳٫۰** است:
+
+| فایل | مناسب برای |
+| --- | --- |
+| [Cypher-1.3.0-arm64-v8a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-arm64-v8a.apk) | بیشتر گوشی‌های امروزی (پیشنهاد ما) |
+| [Cypher-1.3.0-armeabi-v7a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-armeabi-v7a.apk) | گوشی‌های قدیمی‌تر ۳۲ بیتی |
+| [Cypher-1.3.0-x86_64.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-x86_64.apk) | شبیه‌ساز و کروم‌بوک |
+| [Cypher-1.3.0-universal.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-universal.apk) | همهٔ گوشی‌ها (حجم بیشتر) |
+
+- نیازمند **اندروید ۱۰ یا بالاتر**
+- رایگان، بدون نیاز به ساخت حساب
+- روی نسخهٔ قبلی سایفر نصب می‌شود؛ نیازی به حذف نسخهٔ قبلی نیست
+
+> اگر اندروید هنگام نصب هشدار «نصب از منبع ناشناخته» نشان داد، چون
+> برنامه مستقیم از همین صفحه دانلود شده، اجازهٔ نصب را برای مرورگر یا
+> فایل‌منیجرتان فعال کنید و دوباره روی فایل بزنید.
+
+> **نمی‌دانید کدام فایل را دانلود کنید؟** اگر گوشی‌تان از سال‌های اخیر
+> است، فایل **arm64-v8a** را بگیرید. اگر مطمئن نیستید، فایل
+> **universal** روی همهٔ گوشی‌ها نصب می‌شود، فقط حجمش بیشتر است.
+> فایل armeabi-v7a برای گوشی‌های قدیمی‌تر ۳۲ بیتی است و اگر روی گوشی
+> جدید نصب نشد، همان universal را امتحان کنید.
+>
+> نسخه‌های جدید و اطلاع‌رسانی‌ها در کانال تلگرام سایفر منتشر می‌شود:
+> **[@cyphervpnss](https://t.me/cyphervpnss)**
+
+## شروع سریع
+
+1. فایل مناسب گوشی‌تان را دانلود و نصب کنید.
+2. سایفر را باز کنید و دکمهٔ **اتصال** را بزنید.
+3. بار اول، اندروید اجازهٔ ساخت اتصال VPN می‌خواهد؛ تأییدش کنید.
+4. وقتی وضعیت «متصل» شد و کشور خروجی روی کرهٔ زمین مشخص شد، اتصال
+   برقرار است. برای قطع، دوباره همان دکمه را بزنید.
+
+همین. بقیهٔ گزینه‌ها برای وقتی است که خودتان بخواهید چیزی را تغییر دهید.
+
+## امکانات
+
+- **اتصال یک‌لمسی** — بدون وارد کردن سرور و بدون درگیری با تنظیمات سخت.
+- **انتخاب کشور خروجی** — حالت «خودکار» بهترین مسیر را خودش پیدا می‌کند؛
+  اگر کشور خاصی می‌خواهید، از منوی «کشور خروجی» در صفحهٔ اصلی انتخابش
+  کنید. کشور فقط وقتی نمایش داده می‌شود که ترافیک واقعاً از تونل گذشته و
+  خروجی تأیید شده باشد؛ اگر کشور انتخابی وصل نشود، برنامه روشن و واضح
+  خطا می‌دهد و «اتصال با خودکار» را پیشنهاد می‌کند — بی‌صدا به کشور
+  دیگری نمی‌رود.
+- **دو حالت اتصال** — بالای صفحهٔ اصلی یک سوییچ دوحالته هست: حالت
+  **Aether** (آبی) و حالت **سرورها** (صورتی)، با رنگ‌بندی دو نیمهٔ
+  لوگوی برنامه. با جابه‌جایی بین دو حالت، کل صفحه عوض می‌شود و هر حالت
+  تنظیمات و انتخاب خودش را جداگانه به یاد می‌سپارد؛ وقتی برمی‌گردید،
+  همان تنظیمات قبلی را می‌بینید.
+- **گزینه‌های Psiphon و Tor** — در هر دو حالت در دسترس‌اند. برای
+  شبکه‌های سخت‌تر می‌توانید پیش از اتصال یکی از این دو را فعال کنید تا
+  ترافیک بعد از اتصال اصلی از آن هم عبور کند. ممکن است سرعت را کمتر
+  کند؛ وقتی لازم نیست خاموششان بگذارید.
+- **کانفیگ خروجی** — اگر کانفیگ خودتان را دارید، می‌توانید آن را در
+  برنامه بچسبانید تا در انتهای زنجیرهٔ اتصال قرار بگیرد؛ مثل Psiphon و
+  Tor، فقط یکی از این سه هم‌زمان فعال است. کانفیگ شما فقط روی گوشی
+  خودتان می‌ماند و جایی ارسال نمی‌شود؛ اگر کار نکند، برنامه خطای واضح
+  می‌دهد و بی‌صدا بدون آن وصل نمی‌شود.
+- **کلید قطع اضطراری (Kill Switch)** — اگر اتصال وسط کار قطع شود،
+  اینترنت تا برقراری دوبارهٔ تونل بسته می‌ماند تا ترافیک‌تان بی‌حفاظ
+  رد نشود.
+- **حالت سرورها** — سرورهای آماده با نام و پرچم کشورشان در برنامه دیده
+  و با یک انتخاب وصل می‌شوند. کنار هر سرور **پینگ واقعی** همان لحظه
+  نمایش داده می‌شود (سرور بی‌پاسخ با «بدون پاسخ» مشخص است) و با دکمهٔ
+  **«تست پینگ»** هر وقت خواستید دوباره اندازه‌گیری می‌شود. گزینهٔ
+  **«اتصال خودکار»** هم خودش کم‌پینگ‌ترین سرور سالم را انتخاب و وصل
+  می‌کند؛ اگر آن سرور وسط اتصال جواب نداد، با پیام واضح سراغ سرور بعدی
+  می‌رود. با دکمهٔ «به‌روزرسانی سرورها» فهرست را تازه کنید و نتیجه را
+  همان‌جا ببینید.
+- **پروکسی هر برنامه** — انتخاب کنید کدام برنامه‌ها از تونل رد شوند و
+  کدام مستقیم وصل شوند؛ تغییرش همان لحظه اعمال می‌شود.
+- **انتخاب SNI با پینگ واقعی** — در تنظیمات، کنار هر گزینه پینگ واقعی
+  همان لحظه را می‌بینید؛ حالت خودکار هم در دسترس است.
+- **بررسی آپدیت دستی** — در تنظیمات با دکمهٔ «بررسی آپدیت»؛ برنامه
+  خودش در پس‌زمینه چیزی دانلود یا نصب نمی‌کند.
+- **لاگ اتصال** — اگر اتصالی برقرار نشد، لاگ واقعی همان تلاش در
+  تنظیمات در دسترس است تا علت معلوم باشد، نه حدس.
+- **زبان‌ها** — فارسی، انگلیسی، چینی، روسی و عربی.
+
+## ظاهر برنامه
+
+صفحهٔ اصلی یک کرهٔ زمین واقعی و سرعت‌سنج دارد: تا وقتی اتصال تأیید
+نشده، کره خنثی است؛ بعد از تأیید واقعی ترافیک، قاره‌ها سبز و کشور
+خروجی آبی می‌شود. سرعت و حجم ترافیکِ نمایش‌داده‌شده آمار واقعی همان
+اتصال است — عدد ساختگی، پینگ نمایشی یا شهر حدسی در برنامه نیست.
+سوییچ دوحالتهٔ Aether (آبی) و سرورها (صورتی) بالای صفحهٔ اصلی است تا با
+یک نگاه معلوم باشد روی کدام حالت هستید و گزینه‌های Psiphon، Tor، کانفیگ
+خروجی و Kill Switch به‌صورت فشرده زیر دکمهٔ اتصال قرار دارند.
+
+## اگر وصل نشد
+
+1. اول «اتصال با خودکار» را امتحان کنید؛ بیشتر وقت‌ها همین کافی است.
+2. کشور خروجی دیگری انتخاب کنید.
+3. در تنظیمات، SNI دیگری با پینگ کمتر برگزینید.
+4. در شبکه‌های خیلی محدود، Psiphon یا Tor را فعال کنید و دوباره وصل
+   شوید.
+5. اگر باز هم نشد، لاگ اتصال در تنظیمات علت را نشان می‌دهد.
+
+سرعت و پایداری به شبکهٔ شما، کشور خروجی و شرایط لحظه بستگی دارد؛
+سایفر سرعت یا کشور خاصی را وعده نمی‌دهد — هرچه در برنامه می‌بینید،
+همان چیزی است که واقعاً اتفاق افتاده.
+
+---
+
+## English
+
+**Cypher is a free Android VPN for censored networks: one tap to
+connect.** No account, no servers to enter, no complicated settings —
+open the app, tap connect, and you are on.
+
+### Download
+
+The latest version is always on the
+[**Releases**](https://github.com/hajtokkyo/cyphervpn/releases/latest)
+page. Current version: **1.3.0**.
+
+| File | For |
+| --- | --- |
+| [Cypher-1.3.0-arm64-v8a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-arm64-v8a.apk) | Most modern phones (recommended) |
+| [Cypher-1.3.0-armeabi-v7a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-armeabi-v7a.apk) | Older 32-bit phones |
+| [Cypher-1.3.0-x86_64.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-x86_64.apk) | Emulators and Chromebooks |
+| [Cypher-1.3.0-universal.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.3.0/Cypher-1.3.0-universal.apk) | All phones (larger download) |
+
+Requires **Android 10 or newer**. Free, no account needed, and installs
+over the previous version — no need to uninstall first. If Android warns
+about installing from an unknown source, allow installs for your browser
+or file manager and tap the file again.
+
+> **Not sure which file to download?** For most recent phones, take
+> **arm64-v8a**. If you are unsure, **universal** installs on every
+> phone, it is just a larger download. armeabi-v7a is for older 32-bit
+> phones; if it does not install on a newer phone, try universal.
+>
+> New releases are announced on the Cypher Telegram channel:
+> **[@cyphervpnss](https://t.me/cyphervpnss)**
+
+### Features
+
+- **One-tap connection** with an **exit-country choice**: leave it on
+  Auto, or pick a country from the home screen. The exit country is shown
+  only after real traffic has passed and the exit is verified; if your
+  chosen country cannot connect, the app says so clearly and offers
+  "connect with Auto" instead of silently exiting elsewhere.
+- **Two connection modes**: a switch at the top of the home screen —
+  **Aether** (blue) and **Servers** (pink), matching the two halves of
+  the app logo. Switching changes the whole screen, and each mode
+  remembers its own settings and selection separately.
+- **Psiphon and Tor options** in both modes, for harsher networks,
+  selectable before connecting (they can reduce speed; leave them off
+  when not needed).
+- **Exit config**: paste your own config and it sits at the end of the
+  connection chain, like Psiphon/Tor — only one of the three is active
+  at a time. Your config stays on your phone only and is never sent
+  anywhere; if it does not work, the app shows a clear error instead of
+  silently connecting without it.
+- **Kill switch**: if the tunnel drops, traffic stays blocked until it
+  is back.
+- **Servers mode**: ready-made servers listed by name with their country
+  flag, one tap to connect. Each server shows its **real ping** (an
+  unreachable server is marked as such), the **"Ping test"** button
+  re-measures them on demand, and **Auto-connect** picks the fastest
+  working server for you — if it fails mid-connect, the app clearly
+  moves on to the next one. A "refresh servers" action shows its
+  result.
+- **Per-app proxy**, applied live; **SNI picker** with real ping values;
+  **manual update check** (nothing downloads in the background); and a
+  real **connection log** when something fails.
+- **Languages**: Persian, English, Chinese, Russian, Arabic.
+- **Honest UI**: a real Earth globe (continents turn green and the exit
+  country blue only after a verified connection) and a gauge showing
+  real speed and traffic — no fake numbers.
+
+Speed and stability depend on your network, the exit country, and the
+moment; Cypher does not promise a specific speed or country. If a
+connection fails, try Auto, another exit country, another SNI, or enable
+Psiphon/Tor — and check the connection log in Settings for the cause.
+
+---
+
+## سورس برنامه
+
+سورس پوستهٔ سایفر در همین ریپو عمومی است: رابط کاربری، ظاهر برنامه و
+منطق اتصال v2ray (نردبان اتصال، زنجیرهٔ Psiphon/Tor، کلید قطع اضطراری،
+انتخاب SNI و کشور خروجی) را می‌توانید همین‌جا ببینید. بخش‌های حساس —
+رمزنگاری کانفیگ‌ها، مدیریت سرورهای اختصاصی، ضد دست‌کاری و تحویل
+به‌روزرسانی — خصوصی‌اند و در این ریپو نیستند؛ برای همین پوسته به‌تنهایی
+بیلد نمی‌شود و نسخه‌های رسمی در صفحهٔ Releases منتشر می‌شوند.
+مجوز: GPL-3.0 (فایل‌های LICENSE و NOTICE).
+
+## Source
+
+The Cypher shell source is public in this repository: the UI and the
+v2ray connection logic (connect ladder, Psiphon/Tor chaining, kill
+switch, SNI and exit-country selection). The sensitive parts — config
+crypto, owner-server handling, anti-tamper and update delivery — are
+private and not in this repo, so the shell alone does not build;
+official builds are published in Releases. Licence: GPL-3.0 (see
+LICENSE and NOTICE).
+
+---
+
+## تشکر و قدردانی
+
+سایفر روی شانه‌های کار ارزشمند دیگران ایستاده است و از صمیم قلب از
+سازندگانش سپاسگزاریم:
+
+- **[CluvexStudio](https://github.com/CluvexStudio)**، سازندهٔ
+  **[Aether](https://github.com/CluvexStudio/Aether)** — هستهٔ
+  WARP/MASQUE سایفر که اتصال در شبکه‌های محدود را ممکن می‌کند.
+- **[patterniha](https://github.com/patterniha)**، سازندهٔ
+  **[PattNG](https://github.com/patterniha/PattNG)** — پایه‌ای که
+  سایفر بر آن ساخته شده و از تجربه و زحمتش بسیار آموخته‌ایم.
+
+از هر دو برای انتشار متن‌باز کارشان و خدمتی که به کاربران اینترنت آزاد
+کرده‌اند ممنونیم. 🙏
+
+## Acknowledgements
+
+Cypher stands on the shoulders of others' valuable work, and we are
+grateful to its creators:
+
+- **[CluvexStudio](https://github.com/CluvexStudio)**, creator of
+  **[Aether](https://github.com/CluvexStudio/Aether)** — Cypher's
+  WARP/MASQUE core that makes connecting on restricted networks possible.
+- **[patterniha](https://github.com/patterniha)**, creator of
+  **[PattNG](https://github.com/patterniha/PattNG)** — the foundation
+  Cypher is built on, and a project we have learned a great deal from.
+
+Thank you both for releasing your work as open source and for what you
+have done for users of a free internet. 🙏

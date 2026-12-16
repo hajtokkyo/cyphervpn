@@ -1,0 +1,29 @@
+# Public shell repo: the closed Cypher logic module and the
+# config-crypto module (private repo) are not part of this
+# repository, so the shell alone does not build — by design.
+# This workflow only states that plainly and fails fast; official
+# builds are produced privately and published to Releases.
+# پوسته به‌تنهایی بیلد نمی‌شود؛ ماژول بسته در این ریپو نیست.
+name: Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check for the closed module
+        run: |
+          if [ ! -d cypher-crypto/closed/src/main/java ]; then
+            echo "::error::Missing closed Cypher logic module: this repository is the public shell (UI + connection logic) only and does not build on its own. Official builds are published in Releases."
+            exit 1
+          fi
+          echo "closed module present"

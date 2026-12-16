@@ -1,0 +1,19 @@
+Cypher
+Copyright (C) 2026 The Cypher project
+
+Cypher is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your
+option) any later version. See the LICENSE file for the full text.
+
+This product includes software from the following open-source projects,
+each under its own licence terms:
+
+- PattNG — https://github.com/patterniha/PattNG (GPL-3.0)
+- v2rayNG — https://github.com/2dust/v2rayNG (GPL-3.0)
+- Aether — https://github.com/patterniha/Aether
+- AndroidLibXrayLite — https://github.com/patterniha/AndroidLibXrayLite
+- hev-socks5-tunnel — https://github.com/heiher/hev-socks5-tunnel
+
+All product names, logos, and brands are property of their respective
+owners.
