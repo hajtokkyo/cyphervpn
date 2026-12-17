@@ -1,26 +1,26 @@
 {
-  "latest_version_code": 4000044,
-  "version_name": "1.4.0",
+  "latest_version_code": 4000045,
+  "version_name": "1.5.0",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/hajtokkyo/cyphervpn/releases/download/cypher-4000044/cypher-4000044-arm64-v8a.apk",
-      "sha256": "f48511dfe7ca3d8b4d09acb0649ce351b456c5711309b1f7f29072c4b722821a",
-      "size": 49783326
+      "url": "https://github.com/hajtokkyo/cyphervpn/releases/download/cypher-4000045/cypher-4000045-arm64-v8a.apk",
+      "sha256": "32ed8919e84fd2445fc509faac88068b9f1fb21cf3930b27f98063f658e04254",
+      "size": 49502405
     },
     "armeabi-v7a": {
-      "url": "https://github.com/hajtokkyo/cyphervpn/releases/download/cypher-4000044/cypher-4000044-armeabi-v7a.apk",
-      "sha256": "14bc8963b1baeededd01d4da9382c3ac380afb2aa31c4d15dc43c249308d224f",
-      "size": 50347440
+      "url": "https://github.com/hajtokkyo/cyphervpn/releases/download/cypher-4000045/cypher-4000045-armeabi-v7a.apk",
+      "sha256": "ddb6e13aa944abd8556f7cce4dbfe45ccbccea97ab55a7e9270eb5fe3f572249",
+      "size": 50066523
     },
     "x86_64": {
-      "url": "https://github.com/hajtokkyo/cyphervpn/releases/download/cypher-4000044/cypher-4000044-x86_64.apk",
-      "sha256": "a64e927587a436ed7989b5ed5312565519e4a4439bf0760684f0597745ee5c63",
-      "size": 53377789
+      "url": "https://github.com/hajtokkyo/cyphervpn/releases/download/cypher-4000045/cypher-4000045-x86_64.apk",
+      "sha256": "577e9ae505448ba39317e9c94510fc49801c92f586b971d553fa3c4a67e19ed2",
+      "size": 53096876
     },
     "universal": {
-      "url": "https://github.com/hajtokkyo/cyphervpn/releases/download/cypher-4000044/cypher-4000044-universal.apk",
-      "sha256": "3fe8fd74ca91d6b6747490d3e9839d0c8678060793c657000070f3546fa4efc8",
-      "size": 136580244
+      "url": "https://github.com/hajtokkyo/cyphervpn/releases/download/cypher-4000045/cypher-4000045-universal.apk",
+      "sha256": "062aeafd4142b65afc6c4a697b2be8e30b199df1f83b66a2b4cb079c6602e4bc",
+      "size": 136299331
     }
   }
 }
