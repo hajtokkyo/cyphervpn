@@ -12,18 +12,20 @@
 
 آخرین نسخه همیشه در صفحهٔ
 [**Releases**](https://github.com/hajtokkyo/cyphervpn/releases/latest)
-قرار دارد. نسخهٔ فعلی **۱٫۴٫۰** است:
+قرار دارد. نسخهٔ فعلی **۱٫۵٫۰** است:
 
 | فایل | مناسب برای |
 | --- | --- |
-| [Cypher-1.4.0-arm64-v8a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-arm64-v8a.apk) | بیشتر گوشی‌های امروزی (پیشنهاد ما) |
-| [Cypher-1.4.0-armeabi-v7a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-armeabi-v7a.apk) | گوشی‌های قدیمی‌تر ۳۲ بیتی |
-| [Cypher-1.4.0-x86_64.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-x86_64.apk) | شبیه‌ساز و کروم‌بوک |
-| [Cypher-1.4.0-universal.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-universal.apk) | همهٔ گوشی‌ها (حجم بیشتر) |
+| [Cypher-1.5.0-arm64-v8a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.5.0/Cypher-1.5.0-arm64-v8a.apk) | بیشتر گوشی‌های امروزی (پیشنهاد ما) |
+| [Cypher-1.5.0-armeabi-v7a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.5.0/Cypher-1.5.0-armeabi-v7a.apk) | گوشی‌های قدیمی‌تر ۳۲ بیتی |
+| [Cypher-1.5.0-x86_64.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.5.0/Cypher-1.5.0-x86_64.apk) | شبیه‌ساز و کروم‌بوک |
+| [Cypher-1.5.0-universal.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.5.0/Cypher-1.5.0-universal.apk) | همهٔ گوشی‌ها (حجم بیشتر) |
 
 - نیازمند **اندروید ۱۰ یا بالاتر**
 - رایگان، بدون نیاز به ساخت حساب
 - روی نسخهٔ قبلی سایفر نصب می‌شود؛ نیازی به حذف نسخهٔ قبلی نیست
+- این نسخه اجباری نیست؛ اگر با نسخهٔ قبلی راحت هستید، هر وقت خواستید
+  به‌روزرسانی کنید
 
 > اگر اندروید هنگام نصب هشدار «نصب از منبع ناشناخته» نشان داد، چون
 > برنامه مستقیم از همین صفحه دانلود شده، اجازهٔ نصب را برای مرورگر یا
@@ -90,6 +92,15 @@
   خودش در پس‌زمینه چیزی دانلود یا نصب نمی‌کند.
 - **لاگ اتصال** — اگر اتصالی برقرار نشد، لاگ واقعی همان تلاش در
   تنظیمات در دسترس است تا علت معلوم باشد، نه حدس.
+- **مسدودسازی تبلیغات** — از تنظیمات روشن و خاموش می‌شود. تبلیغ بیشتر
+  سایت‌ها و برنامه‌ها قطع می‌شود؛ یوتیوب و اینستاگرام فقط کمتر می‌شود،
+  چون تبلیغشان از همان سرورهای خودشان می‌آید.
+- **انتخاب DNS** — گوگل، کلودفلر، AdGuard، Quad9 یا دستی.
+- **مسیریابی ساده و پیشرفته** — سایت‌های ایرانی و شبکهٔ محلی با یک
+  سوییچ مستقیم می‌شوند و برای دامنه و IP هم می‌توانید قانون بنویسید.
+- **حالت فقط پروکسی** — برای وقتی نمی‌خواهید VPN کل گوشی روشن شود.
+- **مجموع مصرف** — روی صفحهٔ خانه و در تنظیمات، از شمارنده‌های واقعی
+  تونل.
 - **زبان‌ها** — فارسی، انگلیسی، چینی، روسی و عربی.
 
 ## ظاهر برنامه
@@ -127,14 +138,14 @@ open the app, tap connect, and you are on.
 
 The latest version is always on the
 [**Releases**](https://github.com/hajtokkyo/cyphervpn/releases/latest)
-page. Current version: **1.4.0**.
+page. Current version: **1.5.0**.
 
 | File | For |
 | --- | --- |
-| [Cypher-1.4.0-arm64-v8a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-arm64-v8a.apk) | Most modern phones (recommended) |
-| [Cypher-1.4.0-armeabi-v7a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-armeabi-v7a.apk) | Older 32-bit phones |
-| [Cypher-1.4.0-x86_64.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-x86_64.apk) | Emulators and Chromebooks |
-| [Cypher-1.4.0-universal.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.4.0/Cypher-1.4.0-universal.apk) | All phones (larger download) |
+| [Cypher-1.5.0-arm64-v8a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.5.0/Cypher-1.5.0-arm64-v8a.apk) | Most modern phones (recommended) |
+| [Cypher-1.5.0-armeabi-v7a.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.5.0/Cypher-1.5.0-armeabi-v7a.apk) | Older 32-bit phones |
+| [Cypher-1.5.0-x86_64.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.5.0/Cypher-1.5.0-x86_64.apk) | Emulators and Chromebooks |
+| [Cypher-1.5.0-universal.apk](https://github.com/hajtokkyo/cyphervpn/releases/download/v1.5.0/Cypher-1.5.0-universal.apk) | All phones (larger download) |
 
 Requires **Android 10 or newer**. Free, no account needed, and installs
 over the previous version — no need to uninstall first. If Android warns
@@ -180,6 +191,16 @@ or file manager and tap the file again.
 - **Per-app proxy**, applied live; **SNI picker** with real ping values;
   **manual update check** (nothing downloads in the background); and a
   real **connection log** when something fails.
+- **Ad blocking** with a switch in settings. Most site and app ads
+  stop; YouTube and Instagram ads only get fewer, because they come
+  from the same servers as the content.
+- **DNS choice**: Google, Cloudflare, AdGuard, Quad9, or your own.
+- **Simple and advanced routing**: Iranian sites and your local
+  network go direct with one switch, and you can write your own
+  domain and IP rules.
+- **Proxy-only mode**, for when you do not want a system-wide VPN.
+- **Total usage** on home and in settings, from the real tunnel
+  counters.
 - **Languages**: Persian, English, Chinese, Russian, Arabic.
 - **Native design**: Material 3 with the Vazirmatn font, portrait
   only, day, night and automatic theme from the sun and moon button
